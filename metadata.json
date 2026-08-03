@@ -1,0 +1,6 @@
+{
+  "name": "Ordo | Planner Digital",
+  "description": "Landing Page oficial do Ordo | Planner Digital no Notion, por Lavínia Perin. Sistema premium de organização pessoal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
