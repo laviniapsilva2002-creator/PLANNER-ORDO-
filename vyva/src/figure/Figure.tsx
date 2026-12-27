@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { FIGS } from './poses';
 import { GROUND, add, blend, dir, jointAt, segment, skeleton, slice, smooth, trackPath, len, sub, type Fig, type Joint, type P, type Prop, type Skeleton } from './rig';
 
@@ -211,17 +211,25 @@ const Ground = () => <line x1={16} x2={224} y1={GROUND + 1.5} y2={GROUND + 1.5} 
 
 const TopTag = () => <text x={232} y={190} textAnchor="end" fontSize={10} fill="var(--fig-metal)">vista de cima</text>;
 
-export function Frame({ fig, t, hi, arrow, label, className }: { fig: string; t: number; hi: MuscleHi; arrow?: boolean; label?: string; className?: string }) {
-  const f = FIGS[fig];
+const boxes = new Map<string, string>();
+/** Enquadra a figura pelo espaço que ela ocupa em todo o movimento (medido uma vez por exercício). */
+function useFit(fig: string, on?: boolean) {
+  const probe = useRef<SVGGElement>(null); const [box, set] = useState(boxes.get(fig));
+  useLayoutEffect(() => { const k = boxes.get(fig); if (!on || k || !probe.current) { set(k); return; } const b = probe.current.getBBox(); if (!b.width) return; const x = Math.max(0, b.x - 8), y = Math.max(0, b.y - 8), r = Math.min(240, b.x + b.width + 8); const v = `${x} ${y} ${r - x} ${196 - y}`; boxes.set(fig, v); set(v); }, [fig, on]);
+  const f = FIGS[fig]; return { vb: on && box ? box : VB, probe: on && !box && f ? <g ref={probe} visibility="hidden">{[0, 0.5, 1].map((t) => <Body key={t} fig={f} t={t} hi={{ primary: [], secondary: [] }} />)}</g> : null };
+}
+export function Frame({ fig, t, hi, arrow, label, className, fit }: { fig: string; t: number; hi: MuscleHi; arrow?: boolean; label?: string; className?: string; fit?: boolean }) {
+  const f = FIGS[fig], z = useFit(fig, fit);
   if (!f) return null;
   return (
-    <svg viewBox={VB} className={className} role="img" aria-label={label}>
-      {f.top ? <TopTag /> : <Ground />}<Body fig={f} t={t} hi={hi} />{arrow && <Arrow fig={f} />}
+    <svg viewBox={z.vb} className={className} {...(label ? { role: 'img', 'aria-label': label } : { 'aria-hidden': true })}>
+      {z.probe}{f.top ? <TopTag /> : <Ground />}<Body fig={f} t={t} hi={hi} />{arrow && <Arrow fig={f} />}
     </svg>
   );
 }
 
-export function AnimatedFigure({ fig, hi, playing = true, label, className }: { fig: string; hi: MuscleHi; playing?: boolean; label: string; className?: string }) {
+export function AnimatedFigure({ fig, hi, playing = true, label, className, fit }: { fig: string; hi: MuscleHi; playing?: boolean; label: string; className?: string; fit?: boolean }) {
+  const z = useFit(fig, fit);
   const [t, setT] = useState(0);
   const ref = useRef<SVGSVGElement>(null);
   const f = FIGS[fig];
@@ -238,5 +246,5 @@ export function AnimatedFigure({ fig, hi, playing = true, label, className }: { 
     return () => cancelAnimationFrame(raf);
   }, [playing, f]);
   if (!f) return null;
-  return <svg ref={ref} viewBox={VB} className={className} role="img" aria-label={label}>{f.top ? <TopTag /> : <Ground />}<Body fig={f} t={t} hi={hi} /><Arrow fig={f} /></svg>;
+  return <svg ref={ref} viewBox={z.vb} className={className} role="img" aria-label={label}>{z.probe}{f.top ? <TopTag /> : <Ground />}<Body fig={f} t={t} hi={hi} /><Arrow fig={f} /></svg>;
 }

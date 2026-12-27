@@ -78,6 +78,9 @@ export function compare(a: Exercise, b: Exercise, ctx: SubCtx): Sub {
   if (sl.length) diff.push(`Menos participação de: ${names(sl)}`); if (!pat) diff.push(`Padrão muda de ${(PATTERNS[a.pattern]?.label ?? '').toLowerCase()} para ${(PATTERNS[b.pattern]?.label ?? '').toLowerCase()}`);
   if (a.kind !== b.kind) diff.push(b.kind === 'i' ? 'Passa a ser isolado: use carga menor' : b.kind === 'c' ? 'Passa a ser multiarticular: exige mais do corpo todo' : 'Passa a ser medido por tempo'); if (!inter(a.equip, b.equip).length) diff.push(`Equipamento: ${eq(a.equip)} → ${eq(b.equip)}`);
   if (b.level !== a.level) diff.push(`Nível: ${LEVELS[a.level]} → ${LEVELS[b.level]}`); if (blocked.length) diff.push(`Exige ${blocked.map((j) => JOINTS[j]?.toLowerCase()).join(' e ')}, que você marcou como limitação`); if (!owned) diff.push('Usa equipamento que você não marcou como disponível');
+  if (a.fig !== b.fig) diff.push('Posição do corpo e trajetória: siga a ilustração do novo exercício');
+  else if (!diff.length) diff.push('Só o modelo do aparelho ou da pegada. Ajuste a carga com calma');
+  score = Math.min(97, score);
   return { ex: b, score, label: pri.length && lead && score >= 68 ? 'Equivalente próxima' : pri.length && score >= 38 ? 'Equivalente parcial' : 'Não equivalente', same, diff, blocked, owned };
 }
 export const substitutesFor = (a: Exercise, pool: Exercise[], ctx: SubCtx): Sub[] => pool.filter((x) => x.id !== a.id).map((x) => compare(a, x, ctx)).filter((s) => s.label !== 'Não equivalente' || s.ex.group === a.group).filter((s) => !s.blocked.length && s.owned).sort((x, y) => y.score - x.score);

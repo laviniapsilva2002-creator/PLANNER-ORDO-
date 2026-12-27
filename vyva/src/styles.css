@@ -1,0 +1,40 @@
+@import "tailwindcss";
+@import "@fontsource-variable/archivo/wdth.css";
+@theme inline {
+  --font-sans: "Archivo Variable", "Archivo", system-ui, sans-serif;
+  --color-bg: var(--bg); --color-card: var(--card); --color-raise: var(--raise); --color-sel: var(--sel); --color-ink: var(--ink); --color-mute: var(--mute); --color-line: var(--line);
+  --color-pink: var(--pink); --color-pinkink: var(--pinkink); --color-blush: var(--blush); --color-lime: #C6FF3D; --color-limeink: var(--limeink); --color-coal: #17151A; --color-field: var(--field);
+  --color-bad: var(--bad); --color-warn: var(--warnbg); --color-warnink: var(--warnink);
+}
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#F6F5F7, #121114); --card: light-dark(#FFFFFF, #1B191E); --raise: light-dark(#EFEDF1, #28252D); --sel: light-dark(#FFFFFF, #4A4452); --ink: light-dark(#17151A, #F6F4F8); --mute: light-dark(#625D69, #ABA5B3); --line: light-dark(#E2DFE6, #332F39);
+  --pink: #E0186F; --pinkink: light-dark(#C40F5E, #FF74AF); --blush: light-dark(#FFE3EF, #3A1526); --field: light-dark(#E0186F, #A80F50); --limeink: light-dark(#466B00, #C6FF3D); --bad: light-dark(#B3261E, #FF8A80);
+  --warnbg: light-dark(#FFF1CC, #3B2F0E); --warnink: light-dark(#5C4300, #FFDf8A);
+  --c1: light-dark(#E0186F, #FF4D9A); --c2: light-dark(#5E8F00, #6F9C12); --c3: light-dark(#7A5AE0, #9B7BFF); --grid: light-dark(#E8E5EB, #2F2B35);
+  --fig-skin: light-dark(#E9DDD6, #D9CCC6); --fig-far: light-dark(#CBBCB4, #A99C97); --fig-kit: light-dark(#26232A, #6B6574); --fig-kit2: light-dark(#1A181D, #524D5A); --fig-hair: light-dark(#3A2A2E, #8A7076); --fig-pri: #FF2E88; --fig-sec: light-dark(#FFB3D1, #B4527F);
+  --fig-arrow: light-dark(#6FA300, #C6FF3D); --fig-metal: light-dark(#9B98A2, #8C8895); --fig-dark: light-dark(#3D3A45, #C9C5D0); --fig-pad: light-dark(#D9D6DE, #45414D); --fig-mat: light-dark(#D9D6DE, #45414D); --fig-ground: light-dark(#D9D6DE, #45414D); --fig-band: light-dark(#6FA300, #C6FF3D);
+}
+:root[data-theme=light] { color-scheme: light } :root[data-theme=dark] { color-scheme: dark }
+:root[data-vy=light] { color-scheme: light !important } :root[data-vy=dark] { color-scheme: dark !important }
+/* figuras sobre o campo rosa */
+.onfield { --fig-skin: #FFE9E0; --fig-far: #F3BFC8; --fig-kit: #1E1B22; --fig-kit2: #110F13; --fig-hair: #2A1B20; --fig-pri: #C6FF3D; --fig-sec: #E4FFA0; --fig-arrow: #C6FF3D; --fig-metal: #FFC2DA; --fig-dark: #4B0A28; --fig-pad: #8E0B44; --fig-mat: #8E0B44; --fig-ground: rgb(255 255 255 / .35); --fig-band: #C6FF3D }
+@layer base {
+  * { min-width: 0 } html { scroll-padding: 80px 0 120px; -webkit-text-size-adjust: 100% }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font-sans); font-variant-numeric: tabular-nums; overflow-x: clip; -webkit-tap-highlight-color: transparent }
+  button, [role=button], select, summary { cursor: pointer } button:disabled { cursor: not-allowed }
+  :focus-visible { outline: 3px solid var(--c1); outline-offset: 2px } .onfield :focus-visible { outline-color: #C6FF3D }
+  h1, h2, h3, .wide { font-stretch: 118%; letter-spacing: -.015em; text-wrap: balance } h1 { font-weight: 800; line-height: 1.05 } h2 { font-weight: 750; line-height: 1.15 }
+  input, select, textarea { font-size: 16px } textarea { resize: vertical }
+  dialog { color: inherit; max-width: none; max-height: none } dialog::backdrop { background: rgb(10 8 12 / .55) }
+  p { text-wrap: pretty }
+}
+@utility scrollx { overflow-x: auto; scrollbar-width: none; &::-webkit-scrollbar { display: none } }
+@utility press { transition: transform .12s ease, background-color .15s, border-color .15s; &:active { transform: scale(.97) } }
+.enter { animation: enter .28s cubic-bezier(.2,.8,.3,1) both } @keyframes enter { from { opacity: 0; transform: translateY(10px) } }
+dialog[open] .panel { animation: up .26s cubic-bezier(.2,.85,.25,1) both } @keyframes up { from { transform: translateY(40px); opacity: 0 } }
+.pop { animation: pop .3s cubic-bezier(.2,1.6,.4,1) both } @keyframes pop { from { transform: scale(.5); opacity: 0 } }
+.wave { animation: wave 5s linear infinite } @keyframes wave { to { transform: translateX(-120px) } }
+.ring { transition: stroke-dashoffset .7s cubic-bezier(.2,.8,.2,1) } .grow { transition: width .6s cubic-bezier(.2,.8,.2,1), height .6s cubic-bezier(.2,.8,.2,1) } .level { transition: transform .8s cubic-bezier(.2,.8,.2,1) }
+.md > * + * { margin-top: .65em } .md h3 { font-weight: 750; margin-top: 1.1em } .md ul { list-style: disc; padding-left: 1.2em } .md ol { list-style: decimal; padding-left: 1.4em } .md table { font-size: 14px; border-collapse: collapse } .md td, .md th { border-bottom: 1px solid var(--line); padding: 6px 10px 6px 0; text-align: left } .md a { color: var(--pinkink); text-decoration: underline }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation: none !important; transition: none !important; scroll-behavior: auto !important } }

@@ -65,7 +65,7 @@ describe('widgets', () => {
     const s = await (await req('/api/sync', { ck: a, b: { cursor: 0, changes: [{ c: 'habit', id: 'h1', d: h, u: T }] } })).json(); expect(s.rejected).toEqual([]);
     const { token, id } = await (await req('/api/tokens', { ck: a, b: { name: 'Celular' } })).json(); const H = { authorization: 'Bearer ' + token, origin: '' };
     const w = await (await req('/api/widget/water', { b: { ml: 200, id: 'fixo-1234' }, h: H })).json(); expect(w.water.ml).toBe(200); expect((await (await req('/api/widget/water', { b: { ml: 200, id: 'fixo-1234' }, h: H })).json()).water.ml).toBe(200);
-    expect((await (await req('/api/widget/habit', { b: { id: 'h1', done: true }, h: H })).json()).habits[0].done).toBe(true); expect((await req('/api/sync', { b: { cursor: 0, changes: [] }, h: H })).status).toBe(401);
+    expect((await (await req('/api/widget/habit', { b: { id: 'h1', done: true }, h: H })).json()).habits[0].done).toBe(true); expect((await req('/api/sync', { b: { cursor: 0, changes: [] }, h: { authorization: H.authorization } })).status).toBe(401);
     await req('/api/tokens/' + id, { m: 'DELETE', ck: a }); expect((await req('/api/widget/summary', { h: H })).status).toBe(401);
   });
 });

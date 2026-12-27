@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import { randomBytes } from 'node:crypto';
 import { devSecret } from './crypto';
 export interface Config { prod: boolean; port: number; origin: string; dbUrl?: string; dir?: string; dataKey: Buffer; anthropicKey?: string; anthropicBase?: string; model: string; effort: 'low' | 'medium' | 'high'; aiDaily: number; vapid: { pub: string; priv: string; subject: string } | null; invite?: string; cron?: string }

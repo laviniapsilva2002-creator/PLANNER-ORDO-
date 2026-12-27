@@ -166,7 +166,7 @@ export function suggestMeals(slot: Slot, budget: { kcal: number; p: number; c: n
     const flex = sum(parts.filter((x) => x.role === 'c' || x.role === 'fr' || x.role === 'f').map((x) => ({ per: x.f.per, g: x.g }))).v[0]!;
     const fc = flex > 0 && budget.kcal > 0 ? cl((budget.kcal - (s2.v[0]! - flex)) / flex, 0.5, 2) : 1;
     parts.forEach((x) => { if (x.role === 'c' || x.role === 'fr' || x.role === 'f') x.g *= fc; });
-    const items = parts.map((x): FoodItem => { const g = x.role === 'f' ? Math.round(x.g) : Math.max(5, Math.round(x.g / 5) * 5); const h = household(g, x.f.m)[0]; return { src: 'food', id: x.f.id, name: x.f.name, g, ...(h && Math.abs(h.g - g) / g < 0.12 ? { m: h.label, q: h.q } : {}) }; });
+    const items = parts.map((x): FoodItem => { const g = x.role === 'f' ? Math.round(x.g) : Math.max(5, Math.round(x.g / 5) * 5); const h = household(g, x.f.m)[0]; if (h && /^unidade/.test(h.label)) { const q = Math.max(1, Math.round(h.q)); return { src: 'food', id: x.f.id, name: x.f.name, g: Math.round((h.g / h.q) * q), m: h.label, q }; } return { src: 'food', id: x.f.id, name: x.f.name, g, ...(h && Math.abs(h.g - g) / g < 0.12 ? { m: h.label, q: h.q } : {}) }; });
     const total = totals(items); const liked = p.likes.filter((l) => l.trim().length > 2 && parts.some((x) => norm(x.f.name).includes(norm(l.trim()))));
     const off = budget.kcal > 0 ? Math.abs(total.v[0]! - budget.kcal) / budget.kcal : 0; const why: string[] = [];
     if (budget.kcal > 0) why.push(off < 0.12 ? 'encaixa na energia desta refeição' : total.v[0]! > budget.kcal ? 'fica um pouco acima da energia planejada' : 'fica abaixo da energia planejada');

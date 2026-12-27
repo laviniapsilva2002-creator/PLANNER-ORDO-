@@ -1,4 +1,4 @@
-import webpush from 'web-push';
+import * as webpush from 'web-push';
 import type { Db } from './db';
 import type { Config } from './config';
 import type { Data } from '../shared/store';
