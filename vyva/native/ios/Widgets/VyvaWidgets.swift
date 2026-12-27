@@ -75,13 +75,13 @@ struct HabitsView: View {
     } }
 }
 struct WorkoutView: View { let e: Entry; var body: some View { Frame(e: e, route: "treino", field: true) { s in
-    Text("Treino de hoje").font(.subheadline); Text(s.workout?.name ?? "Sem treino hoje").font(.title3.bold()).lineLimit(2).minimumScaleFactor(0.8); Text(s.workout.map { $0.done ? "Concluído" : "\($0.exercises) exercícios" } ?? "Ver o plano").font(.subheadline)
+    Text("Treino de hoje").font(.subheadline); Text(s.workout?.name ?? "Sem treino hoje").font(.title3.bold()).lineLimit(2).minimumScaleFactor(0.8); Text(s.workout.map { $0.done ? "Concluído" : $0.next.map { "Próximo: \($0)" } ?? "\($0.exercises) exercícios" } ?? "Ver o plano").font(.subheadline)
 } } }
 struct ProgressViewW: View { let e: Entry; var body: some View { Frame(e: e, route: "relatorios") { s in let p = s.progress
     Text("Minha semana").font(.subheadline).foregroundStyle(.secondary); Text(p.planned > 0 ? "\(p.week) de \(p.planned) treinos" : "\(p.week) treinos").font(.title3.bold()).minimumScaleFactor(0.7); Bar(value: p.planned > 0 ? Double(p.week) / Double(p.planned) : 0); Text("\(p.habitsPct)% dos hábitos").font(.caption).foregroundStyle(.secondary)
 } } }
 struct NutritionView: View { let e: Entry; var body: some View { Frame(e: e, route: "nutricao") { s in let q = s.nutrition
-    Text("Nutrição").font(.subheadline).foregroundStyle(.secondary); Text("\(n(Double(q.kcal))) kcal").font(.title3.bold()).minimumScaleFactor(0.7); Bar(value: q.kcalGoal.map { $0 > 0 ? Double(q.kcal) / Double($0) : 0 } ?? 0); Text("Proteína \(q.protein)" + (q.proteinGoal.map { " / \($0)" } ?? "") + " g").font(.caption).foregroundStyle(.secondary)
+    Text("Nutrição").font(.subheadline).foregroundStyle(.secondary); Text("\(n(Double(q.kcal))) kcal").font(.title3.bold()).minimumScaleFactor(0.7); Bar(value: q.kcalGoal.map { $0 > 0 ? Double(q.kcal) / Double($0) : 0 } ?? 0); Text("P \(q.protein)  C \(q.carbs)  G \(q.fat) g").font(.caption).foregroundStyle(.secondary).accessibilityLabel("Proteínas \(q.protein), carboidratos \(q.carbs), gorduras \(q.fat) gramas")
     if let x = q.next { Text("\(x.time) \(x.name ?? "próxima refeição")").font(.caption).lineLimit(1) }
 } } }
 

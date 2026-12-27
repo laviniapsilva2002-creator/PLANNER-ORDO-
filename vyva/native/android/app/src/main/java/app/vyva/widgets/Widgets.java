@@ -60,7 +60,9 @@ public abstract class Widgets extends AppWidgetProvider {
     private static String n(long x) { return NumberFormat.getIntegerInstance(new Locale("pt", "BR")).format(x); }
     private static int pct(double a, double b) { return b <= 0 ? 0 : (int) Math.min(100, Math.round(a / b * 100)); }
 
-    private static RemoteViews view(Context c, Class<?> k, JSONObject s, String warn) throws Exception {
+    private static String macro(JSONObject q, String l, String k) throws Exception { return l + " " + n(q.getLong(k)) + (q.isNull(k + "Goal") ? "" : "/" + n(q.getLong(k + "Goal"))) + " g"; }
+
+    static RemoteViews view(Context c, Class<?> k, JSONObject s, String warn) throws Exception {
         RemoteViews v = new RemoteViews(c.getPackageName(), layout(k)); String route = "hoje";
         if (s != null) {
             if (k == Agua.class) {
@@ -81,14 +83,14 @@ public abstract class Widgets extends AppWidgetProvider {
                 }
             } else if (k == Treino.class) {
                 route = "treino"; JSONObject w = s.optJSONObject("workout");
-                v.setTextViewText(R.id.big, w == null ? "Sem treino hoje" : w.getString("name")); v.setTextViewText(R.id.sub, w == null ? "Toque para ver o plano" : w.getBoolean("done") ? "Concluído" : w.getInt("exercises") + " exercícios");
+                v.setTextViewText(R.id.big, w == null ? "Sem treino hoje" : w.getString("name")); v.setTextViewText(R.id.sub, w == null ? "Toque para ver o plano" : w.getBoolean("done") ? "Concluído" : !w.isNull("next") ? "Próximo: " + w.getString("next") : w.getInt("exercises") + " exercícios");
             } else if (k == Progresso.class) {
                 route = "relatorios"; JSONObject p = s.getJSONObject("progress"); int week = p.getInt("week"), plan = p.getInt("planned");
                 v.setTextViewText(R.id.big, plan > 0 ? week + " de " + plan + " treinos" : week + (week == 1 ? " treino" : " treinos")); v.setProgressBar(R.id.bar, 100, pct(week, plan), false); v.setTextViewText(R.id.sub, p.getInt("habitsPct") + "% dos hábitos da semana");
             } else {
                 route = "nutricao"; JSONObject q = s.getJSONObject("nutrition"); boolean goal = !q.isNull("kcalGoal");
                 v.setTextViewText(R.id.big, n(q.getLong("kcal")) + (goal ? " / " + n(q.getLong("kcalGoal")) : "") + " kcal"); v.setProgressBar(R.id.bar, 100, goal ? pct(q.getDouble("kcal"), q.getDouble("kcalGoal")) : 0, false);
-                v.setTextViewText(R.id.sub, "Proteína " + n(q.getLong("protein")) + (q.isNull("proteinGoal") ? "" : " / " + n(q.getLong("proteinGoal"))) + " g");
+                v.setTextViewText(R.id.sub, macro(q, "P", "protein") + "  " + macro(q, "C", "carbs") + "  " + macro(q, "G", "fat"));
                 JSONObject x = q.optJSONObject("next"); v.setTextViewText(R.id.next, x == null ? "" : x.getString("time") + " " + (x.isNull("name") ? "próxima refeição" : x.getString("name")));
             }
         }

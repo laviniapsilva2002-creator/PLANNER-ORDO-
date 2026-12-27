@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { Apple, Bell, BookOpen, Brain, CalendarDays, Check, Droplet, Footprints, GraduationCap, Heart, Moon, Pause, Pencil, PersonStanding, Play, PhoneOff, Plus, Sparkles, Star, Target, Trash2, Trophy, type LucideIcon } from 'lucide-react';
+import { Apple, Bed, Bell, BookOpen, Brain, CalendarDays, Check, Coffee, Droplet, Dumbbell, Footprints, GraduationCap, Heart, Moon, Pause, Pencil, PersonStanding, Play, PhoneOff, Plus, Sofa, Sparkles, Star, Target, Trash2, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import type { Appointment, Goal, Habit, Reminder } from '../../shared/schema';
 import { addDays, addMonths, dow, fmtDay, fmtLong, fmtMonth, inWindow, monthDays, n1, range, toMin, WD, WDL, weekStart } from '../../shared/dates';
 import { achievements, due, HABIT_IDEAS, index, isDone, logId, rate, streak } from '../../shared/habits';
@@ -29,7 +29,7 @@ export function WaterPage() {
 }
 
 /* ---------- hábitos ---------- */
-export const HI: Record<string, LucideIcon> = { droplet: Droplet, book: BookOpen, brain: Brain, moon: Moon, sparkles: Sparkles, footprints: Footprints, stretch: PersonStanding, apple: Apple, graduation: GraduationCap, phoneoff: PhoneOff, heart: Heart, star: Star };
+export const HI: Record<string, LucideIcon> = { droplet: Droplet, book: BookOpen, brain: Brain, moon: Moon, sparkles: Sparkles, footprints: Footprints, stretch: PersonStanding, apple: Apple, graduation: GraduationCap, phoneoff: PhoneOff, bed: Bed, dumbbell: Dumbbell, coffee: Coffee, sofa: Sofa, utensils: Utensils, heart: Heart, star: Star };
 const newHabit = (t: string, order: number, p: Partial<Habit> = {}): Habit => ({ id: uid(), name: '', icon: 'star', color: 'pink', freq: { type: 'daily', days: [], times: 3 }, target: 1, unit: 'vez', time: null, remind: false, start: t, paused: false, order, ...p });
 const freqTxt = (h: Habit) => (h.freq.type === 'daily' ? 'Todo dia' : h.freq.type === 'weekly' ? `${h.freq.times}× por semana` : h.freq.days.map((d) => WD[d]).join(', '));
 export function HabitsPage() {

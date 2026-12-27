@@ -38,7 +38,8 @@ Os apps em `native/` são companheiros: mostram os widgets e abrem o VYVA. Crie 
 |---|---|---|
 | Água | progresso e botão de adicionar | progresso e botão de adicionar |
 | Hábitos | até 6, com marcação | 3 no médio, 8 no grande, com marcação |
-| Treino, progresso, nutrição | leitura, toque abre a tela | leitura, toque abre a tela |
+| Treino | treino do dia e próximo exercício | treino do dia e próximo exercício |
+| Progresso, nutrição | semana, calorias e macros; toque abre a tela | semana, calorias e macros; toque abre a tela |
 | Atualização | a cada 30 min e ao tocar | o iOS decide; pedida a cada 30 min e ao tocar |
 
 - **Android:** `gradle -p native/android assembleDebug`, ou abra a pasta no Android Studio.

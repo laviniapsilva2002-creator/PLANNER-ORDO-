@@ -1,1 +1,1 @@
-<resources><color name="card">#1B191E</color><color name="ink">#F6F4F8</color><color name="mute">#ABA5B3</color><color name="raise">#332F39</color></resources>
+<resources><color name="card">#1B191E</color><color name="ink">#F6F4F8</color><color name="mute">#ABA5B3</color><color name="raise">#332F39</color><style name="Vyva" parent="android:Theme.DeviceDefault.NoActionBar"><item name="android:colorAccent">@color/pink</item></style></resources>

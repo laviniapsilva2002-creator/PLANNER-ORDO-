@@ -4,10 +4,10 @@ import Foundation
 struct Summary: Codable {
     struct Water: Codable { var ml: Double; var goal: Double; var cup: Double }
     struct Habit: Codable, Identifiable { var id: String; var name: String; var done: Bool }
-    struct Workout: Codable { var name: String; var exercises: Int; var done: Bool }
+    struct Workout: Codable { var name: String; var exercises: Int; var done: Bool; var next: String? }
     struct Progress: Codable { var week: Int; var planned: Int; var habitsPct: Int }
     struct Next: Codable { var time: String; var name: String? }
-    struct Nutrition: Codable { var kcal: Int; var kcalGoal: Int?; var protein: Int; var proteinGoal: Int?; var next: Next? }
+    struct Nutrition: Codable { var kcal: Int; var kcalGoal: Int?; var protein: Int; var proteinGoal: Int?; var carbs: Int; var carbsGoal: Int?; var fat: Int; var fatGoal: Int?; var next: Next? }
     var date: String; var water: Water; var habits: [Habit]; var workout: Workout?; var progress: Progress; var nutrition: Nutrition
 }
 
