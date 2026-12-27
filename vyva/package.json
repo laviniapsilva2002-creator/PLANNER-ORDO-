@@ -10,14 +10,14 @@
     "dev": "concurrently -k \"npm:dev:server\" \"npm:dev:web\"",
     "dev:server": "tsx watch server/index.ts",
     "dev:web": "vite",
-    "build": "vite build && esbuild server/index.ts --bundle --platform=node --format=esm --packages=external --outfile=dist-server/index.js",
+    "build": "vite build && esbuild server/index.ts scripts/reset-password.ts --bundle --platform=node --format=esm --packages=external --outdir=dist-server --entry-names=[name]",
     "build:artifact": "vite build --mode artifact",
     "start": "node dist-server/index.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:e2e": "playwright test --trace off",
+    "test:e2e": "npm run build:artifact && playwright test --trace off",
     "keys": "tsx scripts/keys.ts",
-    "reset-password": "tsx scripts/reset-password.ts"
+    "reset-password": "node dist-server/reset-password.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",

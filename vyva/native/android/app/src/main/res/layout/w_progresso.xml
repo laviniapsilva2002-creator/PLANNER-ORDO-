@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical" android:padding="16dp" android:background="@drawable/card">
+    <TextView android:id="@+id/title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Minha semana" android:textSize="14sp" android:textColor="@color/mute" android:maxLines="1" android:ellipsize="end"  />
+    <TextView android:id="@+id/big" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="–" android:textSize="21sp" android:textColor="@color/ink" android:maxLines="1" android:ellipsize="end" android:textStyle="bold" />
+    <ProgressBar android:id="@+id/bar" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="6dp" android:layout_marginBottom="6dp" android:max="100" android:progressDrawable="@drawable/bar" />
+    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Abra o VYVA Widgets para conectar" android:textSize="13sp" android:textColor="@color/mute" android:maxLines="1" android:ellipsize="end"  />
+</LinearLayout>

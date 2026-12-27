@@ -102,3 +102,9 @@ describe('análises', () => {
   it('fontes têm link, exceto prática comum', () => { for (const s of SOURCES) if (s.kind !== 'Prática comum') expect(s.url).toMatch(/^https:/); });
   it('perfil padrão é válido', () => expect(schemas.profile.safeParse(P).success).toBe(true));
 });
+import { EXERCISES as ALL_EX } from '../../shared/data/exercises'; import { compare as cmp } from '../../shared/training';
+import * as wp from 'web-push';
+describe('regressões', () => {
+  it('toda troca informa ao menos uma diferença e nunca promete 100%', () => { for (const a of ALL_EX.slice(0, 60)) for (const b of ALL_EX) if (a.id !== b.id) { const r = cmp(a, b, { equip: [], limitations: [], level: 3 }); expect(r.diff.length).toBeGreaterThan(0); expect(r.score).toBeLessThan(100); } });
+  it('web-push expõe as funções usadas pelo servidor compilado', () => { expect(typeof wp.generateVAPIDKeys).toBe('function'); expect(typeof wp.sendNotification).toBe('function'); });
+});

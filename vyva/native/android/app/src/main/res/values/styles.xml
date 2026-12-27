@@ -1,0 +1,4 @@
+<resources>
+    <color name="card">#FFFFFF</color><color name="ink">#17151A</color><color name="mute">#625D69</color><color name="raise">#EFEDF1</color><color name="pink">#E0186F</color><color name="lime">#C6FF3D</color><color name="coal">#17151A</color>
+    <style name="Vyva" parent="android:Theme.DeviceDefault.DayNight"><item name="android:colorAccent">@color/pink</item><item name="android:windowActionBar">false</item><item name="android:windowNoTitle">true</item></style>
+</resources>

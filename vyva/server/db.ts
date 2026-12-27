@@ -3,7 +3,7 @@ export interface Db { q<T = Record<string, any>>(sql: string, p?: unknown[]): Pr
 export async function openDb(url?: string, dir?: string): Promise<Db> {
   if (url) {
     const { default: pg } = await import('pg'); pg.types.setTypeParser(20, Number);
-    const local = /@(localhost|127\.|postgres|db)[:/]/.test(url); const pool = new pg.Pool({ connectionString: url, max: 8, ...(local || /sslmode=/.test(url) ? {} : { ssl: true }) }); pool.on('error', (e) => console.error('pg', e.message));
+    const local = /@(127\.[\d.]+|[^.@/:]+)[:/]/.test(url); /* nome sem ponto = rede privada (Docker, Render interno) */ const pool = new pg.Pool({ connectionString: url, max: 8, ...(local || /sslmode=/.test(url) ? {} : { ssl: true }) }); pool.on('error', (e) => console.error('pg', e.message));
     return { q: async (s, p) => (await pool.query(s, p as any[])).rows as any, tx: async (fn) => { const c = await pool.connect(); try { await c.query('begin'); const r = await fn(async (s, p) => (await c.query(s, p as any[])).rows as any); await c.query('commit'); return r; } catch (e) { await c.query('rollback').catch(() => {}); throw e; } finally { c.release(); } }, close: () => pool.end() };
   }
   const { PGlite } = await import('@electric-sql/pglite'); if (dir) mkdirSync(dir, { recursive: true }); const lite = new PGlite(dir);
