@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-artifact
+dist-server
+/data
+/shared/data/.tmp
+!shared/data
+.env
+test-results
+playwright-report

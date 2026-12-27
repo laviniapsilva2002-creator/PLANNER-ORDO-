@@ -1,0 +1,5 @@
+/* Uso (no servidor): npm run reset-password -- email@exemplo.com   → a nova senha é pedida no terminal */
+import { createInterface } from 'node:readline/promises'; import { existsSync } from 'node:fs';
+if (existsSync('.env')) process.loadEnvFile('.env'); const { loadConfig } = await import('../server/config'); const { openDb, migrate } = await import('../server/db'); const { hashPass } = await import('../server/crypto');
+const email = process.argv[2]?.toLowerCase(); if (!email) { console.error('Informe o e-mail.'); process.exit(1); } const cfg = loadConfig(); const db = await openDb(cfg.dbUrl, cfg.dir); await migrate(db); const rl = createInterface({ input: process.stdin, output: process.stdout }); const p = await rl.question('Nova senha (mínimo 10 caracteres): '); rl.close();
+if (p.length < 10) { console.error('Senha curta demais.'); process.exit(1); } const [u] = await db.q<{ id: string }>('update users set pass=$2 where email=$1 returning id', [email, await hashPass(p)]); if (u) await db.q('delete from auth where user_id=$1', [u.id]); console.log(u ? 'Senha trocada; sessões encerradas.' : 'Conta não encontrada.'); await db.close();

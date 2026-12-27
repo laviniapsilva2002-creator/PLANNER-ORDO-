@@ -1,0 +1,12 @@
+import { serve } from '@hono/node-server';
+import { serveStatic } from '@hono/node-server/serve-static';
+import { existsSync } from 'node:fs';
+if (existsSync('.env')) process.loadEnvFile('.env');
+const { loadConfig } = await import('./config'); const { openDb, migrate } = await import('./db'); const { makeApp } = await import('./app');
+const cfg = loadConfig(); const db = await openDb(cfg.dbUrl, cfg.dir); await migrate(db); const { app, push, load } = makeApp(db, cfg);
+app.use('/assets/*', async (c, next) => { await next(); if (c.res.ok) c.header('Cache-Control', 'public, max-age=31536000, immutable'); });
+app.use('*', serveStatic({ root: './dist' })); app.get('*', serveStatic({ path: './dist/index.html' }));
+const fail = (e: unknown) => console.error('agendador', e instanceof Error ? e.message : e);
+setInterval(() => push.tick(load).catch(fail), 60000); setInterval(() => push.timers().catch(fail), 2000);
+const srv = serve({ fetch: app.fetch, port: cfg.port }, () => console.log(`VYVA em ${cfg.origin} (porta ${cfg.port}) · banco ${cfg.dbUrl ? 'Postgres' : 'local'} · IA ${cfg.anthropicKey ? 'ativa' : 'sem chave'}`));
+for (const s of ['SIGTERM', 'SIGINT'] as const) process.on(s, () => { srv.close(() => db.close().finally(() => process.exit(0))); setTimeout(() => process.exit(0), 5000).unref(); });

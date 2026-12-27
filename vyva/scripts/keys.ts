@@ -1,0 +1,2 @@
+import webpush from 'web-push'; import { randomBytes } from 'node:crypto';
+const v = webpush.generateVAPIDKeys(); console.log(`# Guarde estes valores no painel de segredos do servidor. DATA_KEY não pode mudar depois: sem ela os dados não abrem.\nDATA_KEY=${randomBytes(32).toString('base64')}\nVAPID_PUBLIC=${v.publicKey}\nVAPID_PRIVATE=${v.privateKey}\nCRON_SECRET=${randomBytes(24).toString('base64url')}`);
