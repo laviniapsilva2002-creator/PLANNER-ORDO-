@@ -13,6 +13,8 @@ jobs:
         with: { node-version: 22, cache: npm, cache-dependency-path: vyva/package-lock.json }
       - run: npm ci && npm run typecheck && npm test
       - run: npx playwright install --with-deps chromium && npm run test:e2e
+      - if: failure()
+        run: find test-results -name error-context.md -exec sed -n '1,90p' {} +
   android:
     runs-on: ubuntu-latest
     steps:
