@@ -4,7 +4,7 @@ import { allowed, contextLine, reportPrompt, systemPrompt, TOOL_STATUS } from '.
 import { getFull } from './store';
 import { today } from '../../shared/dates';
 export interface Change { c: string; id: string; d: unknown; u: number }
-export interface Host { account: string; merge: (x: Change[]) => void; get: <T>(k: string) => Promise<T | undefined>; set: (k: string, v: unknown) => Promise<unknown>; changed: () => void }
+export interface Host { account: string; merge: (x: Change[]) => Promise<boolean>; get: <T>(k: string) => Promise<T | undefined>; set: (k: string, v: unknown) => Promise<unknown>; changed: () => void }
 export type Turn = { role: 'user' | 'assistant'; text: string };
 export interface AiOut { text: string; sources?: { title: string; url: string }[]; proposal?: Proposal; cut?: boolean }
 export interface AiOpts { web: boolean; signal: AbortSignal; onText: (t: string) => void; onStatus: (t: string) => void }
@@ -32,7 +32,7 @@ export function serverBackend(cfg: { ai: boolean; push: string | null }): Backen
   return {
     kind: 'server', push_key: cfg.push, aiWhy: 'Falta configurar a chave da Anthropic no servidor (ANTHROPIC_API_KEY).',
     async start(x) { h = x; cursor = (await h.get<number>('cursor')) ?? 0; iv = window.setInterval(() => { if (document.visibilityState === 'visible') h.changed(); }, 45000); }, stop() { clearInterval(iv); },
-    async push(list) { const bad: Change[] = []; let i = 0, more = true; while (i < list.length || more) { const part = list.slice(i, i + 300); i += 300; const r = await api<{ cursor: number; more: boolean; changes: Change[]; rejected: { c: string; id: string }[] }>('/sync', { cursor, changes: part }); h.merge(r.changes); cursor = r.cursor; await h.set('cursor', cursor); more = r.more; bad.push(...part.filter((p) => r.rejected.some((q) => q.c === p.c && q.id === p.id))); } return bad; },
+    async push(list) { const bad: Change[] = []; let i = 0, more = true; while (i < list.length || more) { const part = list.slice(i, i + 300); i += 300; const r = await api<{ cursor: number; more: boolean; changes: Change[]; rejected: { c: string; id: string }[] }>('/sync', { cursor, changes: part }); /* o marcador só avança depois que os registros estão gravados no aparelho */ const kept = await h.merge(r.changes); cursor = r.cursor; if (kept) await h.set('cursor', cursor); more = r.more; bad.push(...part.filter((p) => r.rejected.some((q) => q.c === p.c && q.id === p.id))); } return bad; },
     photos: { max: 'Até 1000 fotos, criptografadas no seu servidor.', async upload(b) { const r = await fetch('/api/photos', { method: 'POST', body: b }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error ?? 'Não foi possível enviar a foto.'); return j.id; }, url: (id) => '/api/photos/' + id, async remove(id) { await api('/photos/' + id, undefined, 'DELETE'); } },
     ai: cfg.ai ? { webNote: 'Pesquisa em fontes de saúde reconhecidas e cita os links.', chat: (turns, o) => stream('chat', { ...when(), web: o.web, turns }, o), report: (from, to, o) => stream('report', { ...when(), from, to }, o) } : null,
     async save(name, data) { const u = URL.createObjectURL(new Blob([data], { type: 'application/json' })); const a = document.createElement('a'); a.href = u; a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(u), 5000); },
@@ -54,7 +54,7 @@ export async function artifactBackend(): Promise<{ backend: Backend; account: st
     kind: on ? 'artifact' : 'local', push_key: null, aiWhy: 'A assistente usa o Claude da sua conta e só funciona com a página aberta no claude.ai.',
     start: (h) => new Promise((ok) => {
       if (!on) return ok(); const t = setTimeout(ok, 10000);
-      off = db.collection('data/users/' + id).onSnapshot((q: Any) => { const list: Change[] = []; for (const ch of q.docChanges()) { if (ch.type === 'removed') continue; const r = (ch.doc.data()?.r ?? {}) as Record<string, { u: number; j: string }>; const c = ch.doc.id.split('~')[0]!; known.set(ch.doc.id, new Set(Object.keys(r))); for (const [k, v] of Object.entries(r)) { where.set(`${c}/${k}`, ch.doc.id); try { list.push({ c, id: k, u: Number(v.u), d: JSON.parse(v.j) }); } catch { /* item ilegível é ignorado */ } } } h.merge(list); if (!q.metadata.fromCache) { clearTimeout(t); ok(); } }, () => { clearTimeout(t); ok(); });
+      off = db.collection('data/users/' + id).onSnapshot((q: Any) => { const list: Change[] = []; for (const ch of q.docChanges()) { if (ch.type === 'removed') continue; const r = (ch.doc.data()?.r ?? {}) as Record<string, { u: number; j: string }>; const c = ch.doc.id.split('~')[0]!; known.set(ch.doc.id, new Set(Object.keys(r))); for (const [k, v] of Object.entries(r)) { where.set(`${c}/${k}`, ch.doc.id); try { list.push({ c, id: k, u: Number(v.u), d: JSON.parse(v.j) }); } catch { /* item ilegível é ignorado */ } } } void h.merge(list); if (!q.metadata.fromCache) { clearTimeout(t); ok(); } }, () => { clearTimeout(t); ok(); });
     }), stop() { off?.(); },
     async push(list) {
       if (!on || !list.length) return []; const g = new Map<string, Record<string, { u: number; j: string }>>();

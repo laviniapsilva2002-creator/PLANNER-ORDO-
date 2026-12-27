@@ -23,10 +23,10 @@ rebuild();
 const setSync = (x: SyncState) => { sync = x; subs.forEach((f) => f()); };
 const pending = () => { const o: Change[] = []; for (const [c, m] of cells) for (const [id, x] of m) if (x.p) o.push({ c, id, d: x.d, u: x.u }); return o; };
 /** Aplica o que veio do servidor: vale o registro mais novo; dado inválido é ignorado. */
-export function merge(list: Change[]) {
+export async function merge(list: Change[]): Promise<boolean> {
   const t = new Set<Collection>(), rows: Omit<idb.Row, 'k'>[] = [];
   for (const x of list) { const m = cells.get(x.c as Collection); if (!m) continue; const cur = m.get(x.id); if (cur && (cur.u > x.u || (cur.u === x.u && !cur.p))) continue; if (x.d != null && !schemas[x.c as Collection].safeParse(x.d).success) continue; m.set(x.id, { d: x.d, u: x.u, p: 0 }); t.add(x.c as Collection); rows.push({ c: x.c, id: x.id, d: x.d, u: x.u, p: 0 }); }
-  if (rows.length) { void idb.write(account, rows); rebuild(t); }
+  if (!rows.length) return true; const w = idb.write(account, rows); rebuild(t); return w;
 }
 async function flush() {
   if (!backend) return; if (running) { again = true; return; } running = true;
@@ -44,7 +44,8 @@ export function putMany(list: { [C in Collection]: { c: C; d: Rec<C> } }[Collect
 export const put = <C extends Collection>(c: C, d: Rec<C>) => putMany([{ c, d } as never]);
 export function del(c: Collection, id: string) { const m = cells.get(c)!, x = m.get(id); if (!x) return; const u = Math.max(Date.now(), x.u + 1); m.set(id, { d: null, u, p: 1 }); void idb.write(account, [{ c, id, d: null, u, p: 1 }]); rebuild([c]); soon(); }
 export async function openAccount(acc: string, b: Backend) {
-  closeAccount(); account = acc; backend = b; for (const r of await idb.readAll(acc)) cells.get(r.c as Collection)?.set(r.id, { d: r.d, u: r.u, p: r.p }); rebuild(); await b.start({ account: acc, merge, get: (k) => idb.getMeta(acc, k), set: (k, v) => idb.setMeta(acc, k, v), changed: () => void flush() });
+  closeAccount(); account = acc; backend = b; for (const r of await idb.readAll(acc)) cells.get(r.c as Collection)?.set(r.id, { d: r.d, u: r.u, p: r.p });
+  const back = idb.recover(acc).filter((r) => { const m = cells.get(r.c as Collection), cur = m?.get(r.id); if (!m || (cur && cur.u >= r.u)) { idb.done(r); return false; } m.set(r.id, { d: r.d, u: r.u, p: 1 }); return true; }); if (back.length) void idb.write(acc, back); rebuild(); await b.start({ account: acc, merge, get: (k) => idb.getMeta(acc, k), set: (k, v) => idb.setMeta(acc, k, v), changed: () => void flush() });
   if (cells.get('profile')!.size) void flush(); else await Promise.race([flush(), new Promise((r) => setTimeout(r, 8000))]);
 }
 export function closeAccount() { backend?.stop(); backend = null; account = ''; clearTimeout(timer); cells.forEach((m) => m.clear()); rebuild(); }

@@ -53,3 +53,10 @@ test('exporta, importa e exclui a conta', async ({ page }) => {
   await page.locator('input[accept*=json]').setInputFiles(f); await page.getByRole('dialog').getByRole('button', { name: 'Importar' }).click(); await expect(page.getByText('Dados importados')).toBeVisible();
   await page.getByRole('button', { name: 'Excluir conta' }).click(); await page.getByRole('dialog').getByLabel('Sua senha').fill(PASS); await page.getByRole('button', { name: 'Apagar para sempre' }).click(); await expect(page.getByRole('button', { name: 'Entrar' })).toBeVisible(); expect((await page.request.get('/api/export')).status()).toBe(401);
 });
+test('não perde o registro se o navegador cancelar a gravação ao fechar', async ({ page, context }) => {
+  await signup(page); await synced(page); await page.evaluate(() => navigator.serviceWorker.ready); await page.waitForTimeout(800); await context.setOffline(true); await open(page, 'agua');
+  await page.evaluate(() => { const put = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function (...a) { const r = put.apply(this, a as [unknown]); this.transaction.abort(); return r; }; });
+  await page.getByRole('button', { name: 'Adicionar 500 ml' }).click(); await page.reload(); await expect(page.getByText('31%')).toBeVisible();
+  await expect.poll(() => page.evaluate(() => Object.keys(localStorage).filter((k) => k.startsWith('vyva-j|')).length)).toBe(0); await page.reload(); await expect(page.getByText('31%')).toBeVisible();
+  await context.setOffline(false); await page.evaluate(() => dispatchEvent(new Event('online'))); await synced(page); expect((await (await page.request.get('/api/export')).json()).data.water).toHaveLength(1);
+});
