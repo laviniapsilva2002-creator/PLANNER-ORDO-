@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');const fs=require('fs');(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1080,height:1920}});await p.setContent('<body style="margin:0">'+fs.readFileSync('cena-teste.svg','utf8'));await p.screenshot({path:'cena-teste.png'});await b.close()})()
