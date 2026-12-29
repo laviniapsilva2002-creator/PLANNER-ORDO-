@@ -49,8 +49,6 @@ window.render=t=>{
  if(ve($('pint'),!!p.pint))$('pimg').style.transform=`scale(${1.02+.3*u})`;ve($('desk'),!p.pint&&(p.m!='R'&&p.m!='S'||p.tras));$('desk').style.filter=p.frio?'brightness(.42) saturate(.7)':'';
  if(ve($('mapa'),p.m=='M')){const Q=MK[p.k];let i=0;while(i<Q.length-2&&t>=Q[i+1][0])i++;const v=io((t-Q[i][0])/(Q[i+1][0]-Q[i][0])),q=[1,2,3].map(j=>mix(Q[i][j],Q[i+1][j],v)),zz=q[2]*(1+.012*Math.sin(t*.5)),cy=p.c||p.h?640:860;const mxx=Math.min(0,Math.max(1080-3400*zz,540-q[0]*zz)),myy=Math.min(0,Math.max(1920-2200*zz,cy-q[1]*zz));$('mapa').style.transform=`translate(${mxx}px,${myy}px) scale(${zz})`;$('ms').innerHTML=MP[p.k](t)}
  const gz=p.m=='G'?1+.025*u:1;$('gb').innerHTML=p.m=='L'?estrada(t,tlx(t,p.Q)):p.gb?(p.tras||p.pint?'':fundoG(t))+g(`translate(540 700) scale(${gz}) translate(-540 -700)`,p.gb(t)):'';$('gf').innerHTML=p.gf?p.gf(t):'';
- // tarja com o nome na primeira aparicao no estudio
- if(p.nome)$('gf').innerHTML+=tarja(p.nome,t,p.t+(p.ta??.3),Math.min(p.t+(p.ta??.3)+3.1,p.f-.3),p.ty||1210);
  // entrada pela televisao
  const su=io((t-TUN+.25)/.5);$('tudo').style.transform=t<TUN+.3&&t>TUN-.3?`scale(${1+su*2.2})`:t>=TV&&t<TV+.4?`scale(${1+.25*(1-out((t-TV)/.4))})`:'';
  if(ve($('tun'),tun)){let s='';const d=t-TUN,Q=[];for(let i=0;i<15;i++){const f=(i+d*9)%15;Q.push([Math.pow(1.42,f)*9,i])}Q.sort((a,b)=>b[0]-a[0]);for(const[r,i]of Q)s+=`<rect x="${540-r*1.15}" y="${900-r*1.6}" width="${2.3*r}" height="${3.2*r}" rx="${r*.4}" fill="${['#ff3f9e','#7a35d0','#35c8e8','#ffd02e','#ff8420'][i%5]}" stroke="#2a1030" stroke-width="${Math.min(30,r*.09)}" transform="rotate(${d*50+i*7} 540 900)"/>`;$('tuns').innerHTML=s}

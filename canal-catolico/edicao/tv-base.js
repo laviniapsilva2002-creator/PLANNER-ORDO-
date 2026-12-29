@@ -15,6 +15,7 @@ const seta=(p,u,s)=>{const r=rota(p,u);return r?r.s+g(`translate(${r.e[0]} ${r.e
 // Tarja de identificacao: nome completo, estilo programa de TV dos anos 2000. t0 = entrada, t1 = saida
 const brilho=(x,y,r,t,f,c='#fff')=>{const k=r*(.55+.45*Math.sin(t*6+f));return pa(`M${x},${y-k}Q${x+k*.12},${y-k*.12} ${x+k},${y}Q${x+k*.12},${y+k*.12} ${x},${y+k}Q${x-k*.12},${y+k*.12} ${x-k},${y}Q${x-k*.12},${y-k*.12} ${x},${y-k}Z`,c,OU,5)};
 const estrela=(x,y,r,c,a=0)=>{let d='';for(let i=0;i<10;i++){const q=i*Math.PI/5-Math.PI/2+a,k=i%2?r*.5:r;d+=(i?'L':'M')+(x+k*Math.cos(q)).toFixed(1)+','+(y+k*Math.sin(q)).toFixed(1)}return pa(d+'Z',c,OU,7,'stroke-linejoin="round"')};
+const TJ=.62; // tamanho da tarja (ela pediu menor)
 const tarja=(q,t,t0,t1=t0+3.1,y=1250)=>{if(t<t0||t>t1+.3)return'';const c=q=='c',s=c?'CARLO ACUTIS':'CHIARA BADANO',sub=c?'apresentador':'apresentadora',C=c?['#ffc02e','#ff6a1a','#ff2f8e']:['#ff6fd0','#a03cff','#2f6bff'],D2=c?'#35d8f0':'#ffd02e';
  const d=t-t0,sai=io((t-t1)/.28),a=back(d/.42),b=back((d-.14)/.4),e=back((d-.3)/.35),X=170,W=850,sh=((d*.62)%1.5)*1500-300,id='tj'+q;
  const forma=(x,yy,w_,h,k=34)=>`M${x+k},${yy}H${x+w_-14}Q${x+w_+8},${yy} ${x+w_-2},${yy+20}L${x+w_-k-6},${yy+h-14}Q${x+w_-k-12},${yy+h} ${x+w_-k-30},${yy+h}H${x+14}Q${x-8},${yy+h} ${x},${yy+h-20}L${x+k-10},${yy+14}Q${x+k-4},${yy} ${x+k+12},${yy}Z`;
@@ -32,5 +33,5 @@ const tarja=(q,t,t0,t1=t0+3.1,y=1250)=>{if(t<t0||t>t1+.3)return'';const c=q=='c'
  r+=g(`translate(948 ${y-6}) scale(${e})`,estrela(0,0,52,D2,Math.sin(t*3)*.25)+ci(-14,-4,5,OU)+ci(14,-4,5,OU)+pa('M-14,10Q0,24 14,10','none',OU,6));
  r+=g(`translate(${900} ${y+178}) scale(${e}) rotate(${Math.sin(t*4)*8})`,pa('M0,34C-54,-4 -34,-44 0,-18C34,-44 54,-4 0,34Z','#ff3f9e',OU,8)+pa('M-20,-14q6,-10 14,-6','none','#fff',6));
  if(d>.4)r+=brilho(300,y-26,34,t,0)+brilho(690,y-20,24,t,2,D2)+brilho(1010,y+92,30,t,4)+brilho(250,y+196,24,t,1,D2);
- return g(`translate(0 ${sai*60}) `,r,1-sai)};
+ return g(`translate(30 ${y*(1-TJ)+sai*40}) scale(${TJ})`,r,1-sai)};
 const raiosM=(c,t)=>Array.from({length:8},(_,i)=>pa('M0,0L-13,-80L13,-80Z',c,'',0,`opacity=".75" transform="rotate(${i*45+t*30})"`)).join('');
