@@ -1,3 +1,5 @@
 __pycache__/
 edicao/build/
 edicao/episodio-*.mp4
+edicao/novo-*.mp4
+edicao/entrada-*.html

@@ -13,6 +13,7 @@ db=lambda v:10**(v/20); base=RV/r(mu,fala); f1=B[-1]
 vol=ip([0,.3,V0-.3,V0+.1,TV-.4,TV+.4,SAI-1,SAI+1.5,f1,f1+.6,OFFP-.03,OFFP+.05,OFFP+.7,OFFP+2,T-1.6,T-.05],
  [0]+[db(MU[k]) for k in('programa','programa','vinheta','vinheta','programa','programa','conversa','conversa')]+[db(-16)]*2+[db(-26)]*2+[db(MU['tela'])]*2+[0])
 mu=mu*base*vol
+for a_,b_ in globals().get('SIL',[]): a_,b_=[v+(E_ if NE else 0) for v in(a_,b_)]; mu=mu*ip([a_,a_+.8,b_-.6,b_],[1,db(6),db(6),1])
 # efeitos: mais baixos no geral; os picos que passariam por cima da fala sao segurados
 ef=ef*EFV; en=np.sqrt(np.maximum(uf((ef**2).mean(1),int(.06*SR)),0))+1e-9; perto=np.clip(uf(fala.astype(float),int(.2*SR)),0,1)
 teto=RV*10**((TETO+(TETO_FALA-TETO)*perto)/20); ef=ef*uf(np.minimum(1,teto/en),int(.02*SR))[:,None]

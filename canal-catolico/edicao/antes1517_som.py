@@ -3,7 +3,7 @@
 import sys,re,os,shutil,unicodedata; sys.path.insert(0,'edicao')
 from antes1517_tempo import clipes,L,D,VIN,CHEGA
 import numpy as np, wave as wv
-M=sys.argv[1]; FD=10.2; OFFP=round(D*30)/30; T=OFFP+FD; DB,DBV,DBF=-22,-9,-11  # volumes em relacao a voz: programa, vinheta, reflexao no computador
+M=sys.argv[1]; FD=8.2; OFFP=round(D*30)/30; T=OFFP+FD; DB,DBV,DBF=-22,-9,-11  # volumes em relacao a voz: programa, vinheta, reflexao no computador
 fonte=open('edicao/sons_cena.py').read(); exec(fonte[:fonte.index('# musica:')].replace('D=37.0',f'D={T}'))
 from scipy.ndimage import uniform_filter1d as uf
 from scipy.signal import resample_poly,butter,sosfilt
@@ -40,5 +40,5 @@ exec(open('edicao/trilha_unica.py').read())
 x=(voz+fu+lo+ef)*ip([0,T-.3,T],[1,1,0]); x=np.tanh(x*1.05); f=wv.open('edicao/build/1517.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x/max(1,abs(x).max())*32000).astype('<i2').tobytes())
 P='edicao/build/1517'; shutil.rmtree(P,ignore_errors=True); os.makedirs(P); N=round(OFFP*30); a,b=round(V0*30),round(TV*30)
 for k in range(N): os.symlink(os.path.abspath(quadro(k,'1517f')),f'{P}/{k:05d}.jpg')
-for k in range(round(FD*30)): os.symlink(os.path.abspath(f'edicao/build/final/{k:03d}.jpg'),f'{P}/{N+k:05d}.jpg')
+for k in range(round(FD*30)): os.symlink(os.path.abspath(f'edicao/build/final_antes1517/{k:03d}.jpg'),f'{P}/{N+k:05d}.jpg')
 print('quadros',N,'vinheta',a,b)
