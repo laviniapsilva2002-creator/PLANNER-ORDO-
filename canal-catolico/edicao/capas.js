@@ -45,12 +45,25 @@ const CAPA={
   r+=G(540,985,-3,1.35,busto('constantino'),'som')+gente('carlo','aponta','c_firm_c',240,1375,1.4,-3)+gente('chiara','cintura','h_prov_c',842,1380,1.4,3);
   r+=G(540,300,-2,1,rasg(500,84,YE,5,T(0,21,'ARQUIVO CELESTIAL',64,OU)),'som');
   return r+G(540,482,-2,1,pal('NÃO FOI',700,170,'#fff',{p:14}))+G(540,655,-2,1,pal('CONSTANTINO',960,240,YE,{p:18}))},
+ data(){let r=rr(0,0,1080,1920,'#5a22c8')+raios(540,1150,22,1500,'#6429d6')+G(540,1700,-3,1,rasg(1300,900,'#ff3f9e',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
+  r+=G(540,985,-3,1.35,busto('jesus'),'som')+gente('carlo','aponta','c_firm_c',240,1375,1.4,-3)+gente('chiara','cintura','h_prov_c',842,1380,1.4,3);
+  r+=G(540,300,-2,1,rasg(500,84,YE,5,T(0,21,'ARQUIVO CELESTIAL',64,OU)),'som');
+  return r+G(540,482,-2,1,pal('2027 ANOS',880,170,'#fff',{p:14}))+G(540,655,-2,1,pal('DESDE O QUÊ?',960,240,YE,{p:18}))},
+ inacio(){let r=rr(0,0,1080,1920,'#ffc21a')+raios(540,1150,22,1500,'#ffd34f')+G(540,1720,2,1,rasg(1300,900,'#e8283c',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
+  r+=G(540,300,-2,1,rasg(500,84,'#e8283c',5,T(0,21,'ÍDOLOS DO CÉU',64,'#fff')),'som')+G(540,995,3,1.35,busto('loyola'),'som');
+  r+=gente('carlo','solto','c_firm_c',240,1385,1.4,-4)+gente('chiara','cintura','h_firm_c',842,1390,1.4,4);
+  return r+G(540,480,-2,1,pal('O PLANO DELE',900,150,'#fff',{p:14}))+G(540,665,-2,1,pal('DEU ERRADO',940,205,'#ff3f9e',{p:18}))},
  kolbe(){let r=rr(0,0,1080,1920,'#ffc21a')+raios(540,1150,22,1500,'#ffd34f')+G(540,1720,2,1,rasg(1300,900,'#e8283c',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
   r+=G(540,300,-2,1,rasg(500,84,'#e8283c',5,T(0,21,'ÍDOLOS DO CÉU',64,'#fff')),'som')+G(540,995,3,1.35,busto('kolbe'),'som');
   r+=gente('carlo','solto','c_firm_c',240,1385,1.4,-4)+gente('chiara','cintura','h_firm_c',842,1390,1.4,4);
   return r+G(540,480,-2,1,pal('MORREU NO',860,165,'#fff',{p:14}))+G(540,665,-2,1,pal('LUGAR DELE',940,210,'#ff3f9e',{p:18}))},
  imagem(){let r=rr(0,0,1080,1920,'#18b878')+raios(540,1150,22,1500,'#25c788')+G(270,960,0,1,rasg(590,2100,'#e8283c',14,rr(-400,-1100,800,2200,'url(#mt)')),'som');
   r+=selo(YE,OU)+G(540,470,-2,1,pal('CATÓLICO ADORA',960,150,'#fff',{p:14}))+G(540,665,-2,1,pal('IMAGEM?',900,240,YE,{p:20}));
+  const bt=(c,d)=>ci(0,14,128,OU)+ci(0,0,128,c,OU,12)+pa('M-92,-44A104,104 0 0 1 -20,-100','none','#fff',14,'opacity=".7"')+pa(d,'none',OU,56)+pa(d,'none','#fff',34);
+  r+=G(262,975,-7,.92,bt('#ff5a6a','M-46,-46L46,46M46,-46L-46,46'),'ade')+G(818,975,7,.92,bt('#3fe09a','M-56,4L-14,46L58,-42'),'ade');
+  return r+gente('carlo','pensa','c_desv_c',272,1345,1.4,-4)+gente('chiara','cintura','h_prov_c',830,1350,1.4,4)},
+ branco(){let r=rr(0,0,1080,1920,'#18b878')+raios(540,1150,22,1500,'#25c788')+G(270,960,0,1,rasg(590,2100,'#e8283c',14,rr(-400,-1100,800,2200,'url(#mt)')),'som');
+  r+=selo(YE,OU)+G(540,470,-2,1,pal('ROUPA BRANCA',960,150,'#fff',{p:14}))+G(540,665,-2,1,pal('TRAZ PAZ?',940,215,YE,{p:20}));
   const bt=(c,d)=>ci(0,14,128,OU)+ci(0,0,128,c,OU,12)+pa('M-92,-44A104,104 0 0 1 -20,-100','none','#fff',14,'opacity=".7"')+pa(d,'none',OU,56)+pa(d,'none','#fff',34);
   r+=G(262,975,-7,.92,bt('#ff5a6a','M-46,-46L46,46M46,-46L-46,46'),'ade')+G(818,975,7,.92,bt('#3fe09a','M-56,4L-14,46L58,-42'),'ade');
   return r+gente('carlo','pensa','c_desv_c',272,1345,1.4,-4)+gente('chiara','cintura','h_prov_c',830,1350,1.4,4)},
@@ -84,6 +97,13 @@ const CAPA={
   r+=gente('carlo','solto','c_firm_a',250,1335,1.42,-3)+gente('chiara','cintura','h_firm_c',838,1342,1.42,3);
   return r+G(546,1560,-4,.62,rr(-200,-230,400,460,'#fffaf2',30,'#2a1030',12)+rr(-200,-230,400,130,'#ff3f9e',30,'#2a1030',12)+T(0,-138,'JANEIRO',92,'#fff')+pal('1',150,250,'#2a1030',{p:0}).replace(/^/,'<g transform="translate(0 62)">')+'</g>','ade')},
  // quadro diario: amanhecer calmo, Biblia com sinal de conexao
+ maria(){let r=rr(0,0,1080,1920,'url(#aur)')+`<g opacity=".16">${raios(540,1150,22,1500,'#fff')}</g>`;
+  r+=G(540,300,-2,1,rasg(620,84,'#fffaf2',5,T(0,21,'CONEXÃO COM A PALAVRA',62,'#3a1a7a')),'som');
+  r+=G(540,480,-2,1,pal('ENTRA EM 2027',900,150,'#fff',{p:14}))+G(540,700,-2,1,pal('COM MARIA',960,220,'#ffd86a',{p:18}));
+  const arc=[80,140,200].map(q=>`<path d="M${-q*.78},${-q*.62}A${q},${q} 0 0 1 ${q*.78},${-q*.62}" fill="none" stroke="${OU}" stroke-width="40" stroke-linecap="round"/><path d="M${-q*.78},${-q*.62}A${q},${q} 0 0 1 ${q*.78},${-q*.62}" fill="none" stroke="#7ff0ff" stroke-width="22" stroke-linecap="round"/>`).join('');
+  const bib=pa('M-190,20C-130,-14 -50,-10 0,24C50,-10 130,-14 190,20V150C130,118 50,122 0,154C-50,122 -130,118 -190,150Z','#7a2a3a',OU,12)+pa('M-172,4C-120,-26 -46,-22 0,10V132C-46,102 -120,98 -172,126Z','#fffaf2',OU,7)+pa('M172,4C120,-26 46,-22 0,10V132C46,102 120,98 172,126Z','#fffaf2',OU,7)+[0,1,2].map(i=>pa(`M-146,${28+i*28}C-110,${12+i*28} -60,${14+i*28} -26,${32+i*28}`,'none','#c9b8e8',7)).join('')+cruz(88,56,62,'#ffb52e');
+  r+=gente('carlo','solto','c_leve_c',262,1345,1.42,-4)+gente('chiara','coracao','h_terna_c',824,1350,1.42,4);
+  return r+G(540,1010,0,.8,arc,'som')+G(540,1025,0,.8,bib,'ade')},
  palavra(){let r=rr(0,0,1080,1920,'url(#aur)')+`<g opacity=".16">${raios(540,1150,22,1500,'#fff')}</g>`;
   r+=G(540,300,-2,1,rasg(620,84,'#fffaf2',5,T(0,21,'CONEXÃO COM A PALAVRA',62,'#3a1a7a')),'som');
   r+=G(540,480,-2,1,pal('E SE DEUS',760,170,'#fff',{p:14}))+G(540,700,-2,1,pal('DEMORAR?',960,230,'#ffd86a',{p:18}));
