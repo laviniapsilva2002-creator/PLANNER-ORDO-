@@ -3,7 +3,7 @@
 import sys,re,os,shutil,unicodedata; sys.path.insert(0,'edicao')
 from papo_tempo import clipes,L,D,VIN,CHEGA
 import numpy as np, wave as wv
-M=sys.argv[1]; FD=10.2; OFFP=round(D*30)/30; T=OFFP+FD; DB,DBV,DBF=-22,-9,-11  # volumes em relacao a voz: programa, vinheta, reflexao no computador
+M=sys.argv[1]; FD=9.2; OFFP=round(D*30)/30; T=OFFP+FD; DB,DBV,DBF=-22,-9,-11  # volumes em relacao a voz: programa, vinheta, reflexao no computador
 fonte=open('edicao/sons_cena.py').read(); exec(fonte[:fonte.index('# musica:')].replace('D=37.0',f'D={T}'))
 from scipy.ndimage import uniform_filter1d as uf
 from scipy.signal import resample_poly,butter,sosfilt
