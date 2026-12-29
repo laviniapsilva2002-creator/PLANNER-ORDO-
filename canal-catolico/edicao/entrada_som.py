@@ -1,7 +1,7 @@
 # Abre espaco para a entrada (nomes, quadro e clique) logo antes da vinheta; usada com exec por trilha_unica.py
 import json as js_
 # a pagina do computador e a propria vinheta: os 2,6 s da vinheta antiga (NV quadros) saem
-NE=0; NV=78; KA=round(V0*30); QE={'papo':'papo','imagem':'mito','kolbe':'idolos','conexao':'conexao'}.get(os.path.basename(sys.argv[0])[:-7],'arquivo'); PE=f'edicao/build/entrada_{QE}f'
+NE=0; NV=78; KA=round(V0*30); QE={'papo':'papo','ano':'papo','imagem':'mito','kolbe':'idolos','conexao':'conexao'}.get(os.path.basename(sys.argv[0])[:-7],'arquivo'); PE=f'edicao/build/entrada_{QE}f'
 if os.path.isdir(PE) and os.environ.get('ENTRADA','1')=='1':
     NE=len(os.listdir(PE)); E_=NE/30; i0=round(V0*30)*SR//30; ne=int(E_*SR); vazio=np.zeros((ne,2))
     e_=ef[:i0].copy(); V1=V0; i1=i0+NV*SR//30; voz=np.concatenate([voz[:i0],vazio,voz[i1:]]); ef=np.concatenate([ef[:i0],vazio,ef[i1:]]); E_-=NV/30

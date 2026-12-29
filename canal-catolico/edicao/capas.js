@@ -78,6 +78,11 @@ const CAPA={
   r+=selo('#12205c','#7ff0ff')+G(540,490,-2,1,pal('PAPO',800,235,'#fff',{p:18}))+G(540,760,-2,1,pal('RETO',840,260,'#35e0f0',{p:20}));
   r+=gente('carlo','solto','c_firm_a',250,1335,1.42,-3)+gente('chiara','cintura','h_firm_c',838,1342,1.42,3);
   return r+G(540,1470,0,1.12,mic,'ade')},
+ // virada para 2027: calendario no lugar do microfone
+ ano(){let r=rr(0,0,1080,1920,'#ff6a1a')+raios(540,1150,22,1500,'#ff7c33')+G(540,1730,-2,1,rasg(1300,900,'#12205c',12,rr(-700,-500,1400,1000,'url(#mb)" opacity=".35')),'som');
+  r+=selo('#12205c','#7ff0ff')+G(540,500,-2,1,pal('ANO NOVO NÃO',930,150,'#fff',{p:16}))+G(540,700,-2,1,pal('PERDOA PECADO',940,165,'#35e0f0',{p:18}));
+  r+=gente('carlo','solto','c_firm_a',250,1335,1.42,-3)+gente('chiara','cintura','h_firm_c',838,1342,1.42,3);
+  return r+G(546,1560,-4,.62,rr(-200,-230,400,460,'#fffaf2',30,'#2a1030',12)+rr(-200,-230,400,130,'#ff3f9e',30,'#2a1030',12)+T(0,-138,'JANEIRO',92,'#fff')+pal('1',150,250,'#2a1030',{p:0}).replace(/^/,'<g transform="translate(0 62)">')+'</g>','ade')},
  // quadro diario: amanhecer calmo, Biblia com sinal de conexao
  palavra(){let r=rr(0,0,1080,1920,'url(#aur)')+`<g opacity=".16">${raios(540,1150,22,1500,'#fff')}</g>`;
   r+=G(540,300,-2,1,rasg(620,84,'#fffaf2',5,T(0,21,'CONEXÃO COM A PALAVRA',62,'#3a1a7a')),'som');

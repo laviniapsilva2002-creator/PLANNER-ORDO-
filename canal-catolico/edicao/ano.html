@@ -1,0 +1,46 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="build/fontes.css"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#2a1030;font-family:Montserrat;font-weight:800;color:#2a1030}
+.abs{position:absolute}.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}.stage img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.win{position:absolute;background:#fffaf2;border:5px solid #2a1030;border-radius:14px;box-shadow:0 18px 40px #3a064099,0 4px 0 #2a1030;overflow:hidden}
+.tt{height:50px;background:linear-gradient(90deg,#2346d8,#7a35d0 60%,#ff3f9e);border-bottom:4px solid #2a1030;color:#fff;font:34px/46px VT323;padding-left:18px;position:relative;box-shadow:inset 0 3px 0 #ffffff66;white-space:nowrap}
+.bt{position:absolute;right:10px;top:7px;display:flex;gap:7px}.bt i{width:32px;height:30px;border:3px solid #2a1030;border-radius:7px;display:block;position:relative}
+.bt i:nth-child(1){background:#ffd02e}.bt i:nth-child(2){background:#7ff0e0}.bt i:nth-child(3){background:#ff3f9e}
+.bt i:nth-child(1):after{content:"";position:absolute;left:6px;right:6px;bottom:5px;height:4px;background:#2a1030}.bt i:nth-child(2):after{content:"";position:absolute;inset:5px 6px;border:3px solid #2a1030}
+.bt i:nth-child(3):before,.bt i:nth-child(3):after{content:"";position:absolute;left:4px;right:4px;top:10px;height:4px;background:#fff;transform:rotate(45deg)}.bt i:nth-child(3):after{transform:rotate(-45deg)}
+.btn{background:linear-gradient(#fff,#d9d4f4);border:4px solid #2a1030;border-radius:12px;text-align:center;box-shadow:inset 0 -5px 0 #b4aee0}
+.vt{font-family:VT323;font-weight:400}
+#telao{left:142px;top:332px;width:796px;height:536px;border-radius:30px;overflow:hidden;background:#0c0830}#telao img{position:absolute}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 5px,#0003 5px 7px);pointer-events:none}
+.raio{position:absolute;left:50%;top:50%;width:3000px;height:3000px;margin:-1500px}
+.tarja{position:absolute;left:0;bottom:330px;height:170px}.tj1{position:absolute;left:0;top:0;height:112px;padding:0 60px 0 60px;border:7px solid #2a1030;border-left:0;border-radius:0 60px 60px 0;font:76px/92px 'Bowlby One';color:#fff;-webkit-text-stroke:14px #2a1030;paint-order:stroke;white-space:nowrap;box-shadow:0 14px 0 #2a103066}
+.tj2{position:absolute;left:0;top:98px;height:70px;padding:0 40px 0 60px;background:#fffaf2;border:6px solid #2a1030;border-left:0;border-radius:0 36px 36px 0;font:44px/56px VT323;white-space:nowrap}
+svg{overflow:visible}#desk{inset:0;background:radial-gradient(circle at 50% 36%,#3b1f9c,#1c0d5c 55%,#0d0632)}
+#desk:after{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff22 2px,#0000 3px) 0 0/36px 36px}
+#cap{left:60px;right:60px;bottom:330px;text-align:center;font-size:58px;line-height:1.14;text-wrap:balance;color:#fff;-webkit-text-stroke:14px #1a0838;paint-order:stroke;filter:drop-shadow(0 6px 0 #1a083899)}#cap span{display:inline-block;margin:0 7px}
+#barra{left:90px;top:140px;width:900px;height:76px;border-radius:38px;background:#fffaf2;border:5px solid #2a1030;font:44px/64px VT323;padding-left:78px;white-space:pre;box-shadow:0 10px 0 #2a103055}#barra:before{content:"";position:absolute;left:26px;top:17px;width:26px;height:26px;border:6px solid #7a35d0;border-radius:50%}
+.tarja{bottom:640px}
+</style></head><body><svg width="0" height="0" style="position:absolute"><filter id="luz" x="-5%" y="-5%" width="110%" height="110%" color-interpolation-filters="sRGB">
+<feOffset in="SourceAlpha" dx="10" dy="5" result="o1"/><feComposite in="SourceAlpha" in2="o1" operator="out" result="b1"/><feGaussianBlur in="b1" stdDeviation="5" result="b1"/><feFlood flood-color="#ffc27a" flood-opacity=".5"/><feComposite in2="b1" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="luz"/>
+<feOffset in="SourceAlpha" dx="-46" dy="-14" result="o2"/><feComposite in="SourceAlpha" in2="o2" operator="out" result="b2"/><feGaussianBlur in="b2" stdDeviation="20" result="b2"/><feFlood flood-color="#4a1078" flood-opacity=".5"/><feComposite in2="b2" operator="in"/><feComposite in2="SourceAlpha" operator="in" result="som"/>
+<feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="som"/><feMergeNode in="luz"/></feMerge></filter></svg>
+
+<div id="tudo" class="abs" style="inset:0;transform-origin:50% 50%;overflow:hidden">
+<div id="desk" class="abs"></div><div id="mapa" class="abs" style="width:3400px;height:2200px;left:0;top:0;transform-origin:0 0"><img src="build/ig/mapa.png" style="width:3400px;height:2200px"><svg id="ms" class="abs" style="left:0;top:0" width="3400" height="2200"></svg></div>
+<div id="pint" class="abs" style="inset:0"><img class="abs" src="build/ig/caravaggio-fundo.jpg" style="left:0;top:0;width:1080px"><div class="abs" style="left:40px;top:400px;width:1000px;height:744px;overflow:hidden;border:10px solid #ffd02e;outline:8px solid #2a1030;box-shadow:0 30px 60px #000"><img id="pimg" class="abs" src="build/ig/caravaggio.jpg" style="left:0;top:0;width:980px;filter:brightness(1.4);transform-origin:72% 38%"></div></div>
+<svg id="gb" class="abs" style="left:0;top:0" width="1080" height="1920"></svg>
+<div id="cam" class="abs" style="width:1080px;height:1920px;transform-origin:0 0">
+<div id="broom" class="stage"><img id="fundo" src="build/rig/fundo.png"></div>
+<div id="best" class="stage"><img src="build/tv/papo_fundo.png"><div id="telao" class="abs"><div id="idle" class="abs" style="inset:0;overflow:hidden;background:#2346d8"><div id="ir" class="raio" style="background:repeating-conic-gradient(#2346d8 0 10deg,#4a7aff 10deg 20deg)"></div><img id="itv" src="build/tv/logo_tv.png" style="left:248px;top:22px;width:300px"><img id="iha" src="build/tv/logo_halo.png" style="left:323px;top:6px;width:150px"><img id="ino" src="build/tv/logo_nome.png" style="left:98px;top:300px;width:600px"></div><svg id="tel" class="abs" style="left:0;top:0" width="796" height="536"></svg><div class="scan"></div></div><img id="eluz" src="build/tv/papo_luz.png"></div>
+<div id="sombra" class="abs" style="left:-1080px;top:-1920px;width:3240px;height:5760px;background:#0a0428"></div>
+<div id="elenco" class="abs" style="inset:0"></div>
+<div id="fmesa" class="stage"><img src="build/rig/mesa.png"></div><div id="fest" class="stage"><img src="build/tv/papo_frente.png"></div></div>
+<div id="vinh" class="abs" style="inset:0"></div>
+<svg id="gf" class="abs" style="left:0;top:0" width="1080" height="1920"></svg></div>
+<div id="tun" class="abs" style="inset:0;overflow:hidden;background:#1a0440"><svg id="tuns" class="abs" width="1080" height="1920" viewBox="0 0 1080 1920"></svg></div>
+<div id="vin" class="abs" style="inset:0;overflow:hidden"><div id="vz" class="abs" style="inset:0;transform-origin:540px 800px"><div id="vr" class="raio" style="top:800px"></div><div id="vb" class="abs" style="inset:0"></div><div class="abs" style="inset:0;background:radial-gradient(#ffffff2e 5px,#0000 6px) 0 0/40px 40px"></div><img id="vtv" class="abs" src="build/tv/logo_tv.png" style="left:190px;top:420px;width:700px"><img id="vha" class="abs" src="build/tv/logo_halo.png" style="left:365px;top:390px;width:350px"><img id="vno" class="abs" src="build/tv/logo_nome.png" style="left:15px;top:1075px;width:1050px"><div id="vtx" class="abs" style="left:0;right:0;top:1375px;text-align:center"><span class="vt" style="display:inline-block;background:#2a1030;color:#ffd02e;font-size:64px;line-height:84px;padding:0 34px;border-radius:20px"></span></div><div id="vco" class="abs" style="left:290px;top:1440px;width:500px;height:300px;text-align:center;font:260px/300px 'Bowlby One';color:#fff;-webkit-text-stroke:34px #2a1030;paint-order:stroke"></div></div></div>
+
+<div id="barra" class="abs"></div><div id="cap" class="abs"></div>
+<div id="crt" class="abs" style="inset:0;background:#0a0414"><div id="crl" class="abs" style="background:#fff;box-shadow:0 0 60px 20px #cfe8ff"></div></div><div id="flash" class="abs" style="inset:0;background:#fff"></div><div id="preto" class="abs" style="inset:0;background:#000"></div><svg id="gt" class="abs" style="left:0;top:0" width="1080" height="1920"></svg>
+<svg id="rip" class="abs" width="200" height="200" viewBox="-100 -100 200 200"></svg>
+<div id="cur" class="abs" style="width:0;height:0"><svg class="abs" width="106" height="130" viewBox="-6 -6 106 130" style="left:-6px;top:-6px;overflow:visible;filter:drop-shadow(5px 8px 5px #2a103088)"><path d="M0,0V78L19,61L32,92L47,86L34,56L60,54Z" fill="#fff" stroke="#2a1030" stroke-width="7" stroke-linejoin="round"/><g id="suor"><path d="M74,6q12,18 0,24q-12,-6 0,-24zM92,34q10,15 0,20q-10,-5 0,-20z" fill="#7fd8ff" stroke="#2a1030" stroke-width="4"/></g></svg></div>
+<script src="build/ano-dados.js"></script><script src="igreja-arte.js"></script><script src="tv-base.js"></script><script src="ano.js"></script><script src="tv-motor.js"></script></body></html>
