@@ -4,7 +4,7 @@ V='edicao/build/vozes7/'; SRV=48000
 le=lambda n:(lambda f:np.frombuffer(f.readframes(-1),'<i2')/32768)(wave.open(V+n+'.wav'))
 A={'c':le('carlo'),'h':le('chiara')}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
 COR={'c':[(0.26,2.84),(3.28,12.22),(12.88,24.36),(25.04,37.32),(38.05,43.94),(44.56,48.1)],'h':[(0,7.34),(7.84,17.45),(18.0,27.8),(28.3,37.95),(38.26,47.65),(48.27,54.98)]}
-VIN=4.0; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
+VIN=2.6; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
 R=[('h',.15,'Católico adora imagem. Mito ou verdade? Se você só leu Êxodo 20, leu metade da história.'),
 ('c',.2,'E a outra metade está na mesma Bíblia.'),
 ('h',.3+VIN+CHEGA,'A acusação é esta: em Êxodo 20, Deus proíbe fazer imagens para se prostrar diante delas e adorar. Está escrito, e a Igreja obedece.'),

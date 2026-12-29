@@ -1,5 +1,5 @@
 // Episodio "Catolico adora imagem?" (Mito ou Verdade). Tempos de imagem_tempo.py; pecas em tv-base.js, motor em tv-motor.js
-const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-4,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[8]-.35;
+const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-2.6,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[8]-.35;
 const bispo=(c,s,b)=>pa('M-62,150C-62,60 -40,40 0,40C40,40 62,60 62,150Z',c,OU,7)+pa('M-12,42V150H12V42Z',YE,OU,4)+ci(0,4,40,s,OU,7)+pa('M-38,2C-40,50 -20,72 0,76C20,72 40,50 38,2C26,16 14,12 0,12C-14,12 -26,16 -38,2Z',b,OU,5)+pa('M-9,26Q0,31 9,26','none','#8a2a30',5)+ci(-14,-6,5,OU)+ci(14,-6,5,OU)+pa('M-42,-22C-46,-70 -14,-104 0,-116C14,-104 46,-70 42,-22Z','#fff',OU,7)+pa('M0,-100V-26M-20,-60H20','none','#d8344a',9);
 
 const RE='#ff4a5e',GR='#22c77a',OR='#ffc21a',BZ='#d98a3a';

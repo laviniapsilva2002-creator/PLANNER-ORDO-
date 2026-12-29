@@ -1,5 +1,5 @@
 // Episodio "Tenho fe, mas nao vou a missa" (Papo Reto). Tempos de papo_tempo.py; pecas em tv-base.js, motor em tv-motor.js
-const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-4,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[10]-.35;
+const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-2.6,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[10]-.35;
 const RE='#ff4a5e',GR='#22c77a',OR='#ffc21a',BZ='#d98a3a';
 const xis=(x,y,s)=>pa(`M${x-s},${y-s}L${x+s},${y+s}M${x+s},${y-s}L${x-s},${y+s}`,'none',OU,s*.95)+pa(`M${x-s},${y-s}L${x+s},${y+s}M${x+s},${y-s}L${x-s},${y+s}`,'none','#fff',s*.55);
 const certo=(x,y,s)=>[[OU,.95],['#fff',.55]].map(([c,k])=>pa(`M${x-s*1.1},${y+s*.05}L${x-s*.3},${y+s*.85}L${x+s*1.1},${y-s*.75}`,'none',c,s*k)).join('');

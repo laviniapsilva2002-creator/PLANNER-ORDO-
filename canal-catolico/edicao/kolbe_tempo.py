@@ -4,7 +4,7 @@ V='edicao/build/vozes6/'; SRV=48000
 le=lambda n:(lambda f:np.frombuffer(f.readframes(-1),'<i2')/32768)(wave.open(V+n+'.wav'))
 A={'c':le('carlo'),'h':le('chiara')}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
 COR={'c':[(0,3.04),(3.52,16.9),(17.5,26.04),(26.46,37.08),(37.48,44.06),(44.5,50.1)],'h':[(0,3.86),(4.74,15.86),(16.76,28.52),(30.68,39.92),(41.44,46.8)]}
-VIN=4.0; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
+VIN=2.6; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
 R=[('c',.15,'Seu ídolo sabe o seu nome? E morreria no seu lugar?'),
 ('h',.3,'Este homem morreu. No lugar de um desconhecido.'),
 ('c',.3+VIN+CHEGA,'O nome dele é Maximiliano Kolbe. Polonês, frade franciscano e comunicador. A revista dele tinha centenas de milhares de exemplares, e ele ainda criou uma rádio. Se fosse hoje, eu aposto que ele teria um canal.'),

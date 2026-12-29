@@ -4,7 +4,7 @@ V='edicao/build/vozes8/'; SRV=48000
 le=lambda n:(lambda f:np.frombuffer(f.readframes(-1),'<i2')/32768)(wave.open(V+n+'.wav'))
 A={'c':le('carlo'),'h':le('chiara')}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
 COR={'c':[(0,4.56),(5.02,10.56),(10.95,13.72),(14.17,24.68),(25.13,29.08),(29.68,35.38),(35.8,39.64)],'h':[(0,4.62),(4.86,15.8),(16.08,28.7),(29.0,39.74),(39.96,51.6),(51.76,58.4)]}
-VIN=4.0; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
+VIN=2.6; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
 R=[('c',.15,'Eu tenho fé, mas não preciso ir à missa. Quem nunca ouviu isso?'),
 ('h',.25,'49 pessoas morreram porque não aceitaram viver sem ela.'),
 ('c',.3+VIN+CHEGA,'Papo reto. Muita gente fala: Deus está em todo lugar, eu rezo no meu quarto.'),

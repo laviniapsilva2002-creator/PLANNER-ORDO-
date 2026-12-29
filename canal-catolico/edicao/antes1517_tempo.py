@@ -4,7 +4,7 @@ V='edicao/build/vozes4/'; SRV=48000
 le=lambda n:(lambda f:np.frombuffer(f.readframes(-1),'<i2')/32768)(wave.open(V+n+'.wav'))
 A={'c':le('carlo'),'h':le('chiara')}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
 COR={'c':[(.3,8.5),(9.1,17.12),(17.86,31.58),(32.2,45.64),(46.18,51.96)],'h':[(0,8.14),(8.49,23.62),(24.04,35.38),(35.82,50.5)]}
-VIN=4.0; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
+VIN=2.6; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
 R=[('c',.15,'Se a Igreja Católica não é a Igreja de Cristo, me responde uma coisa: onde estava a Igreja de Cristo antes de 1517?'),
 ('h',.3,'Foi nesse ano que Martinho Lutero, um monge católico, começou a Reforma Protestante. A Igreja já tinha quase 1500 anos.'),
 ('c',.2,'Então Jesus morreu, ressuscitou, subiu ao céu e deixou todo mundo 15 séculos sem Igreja, esperando o Lutero nascer?'),

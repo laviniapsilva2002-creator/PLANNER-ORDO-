@@ -1,5 +1,5 @@
 // Episodio "Constantino fundou a Igreja Catolica?": planos e artes. Tempos de constantino_tempo.py; pecas em tv-base.js, motor em tv-motor.js
-const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-4,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
+const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-2.6,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
 const X_=(t,t0,x,y,s=1)=>t<t0?'':g(`translate(${x} ${y}) rotate(-8) scale(${s*(2.2-1.2*back((t-t0)/.22))})`,pa('M-90,-90L90,90M90,-90L-90,90','none',OU,64)+pa('M-90,-90L90,90M90,-90L-90,90','none','#ff3a4a',38),cl((t-t0)/.08));
 // comentario de rede social, com o X quando a frase cai
 const coment=(t,t0,ls,tx)=>pop(t,t0,540,330,rr(78,186,940,300,'#12052a88',40)+rr(70,170,940,300,CR,40,OU,8)+ci(160,262,52,'#b9b4d8',OU,6)+ci(160,246,20,'#7d76a8')+pa('M124,298Q160,250 196,298','#7d76a8')+T(236,238,'comentário',46,'#7d76a8',{a:'start'})+ls.map((l,i)=>T(236,312+i*68,l,54,OU,{a:'start',f:MO,w:800})).join(''))+(tx?X_(t,tx,925,268,.62):'');

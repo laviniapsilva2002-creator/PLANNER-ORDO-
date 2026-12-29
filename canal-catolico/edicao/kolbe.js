@@ -1,5 +1,5 @@
 // Episodio "Ele morreria no seu lugar?" (Idolos do Ceu, Sao Maximiliano Kolbe). Tempos de kolbe_tempo.py; pecas em tv-base.js, motor em tv-motor.js
-const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-4,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
+const TV=Math.round((A[2]-1.35)*30)/30,V0=TV-2.6,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
 const est5=(x,y,r,c,sw=9)=>{let d='';for(let i=0;i<10;i++){const a=i*Math.PI/5-Math.PI/2,q=i%2?r*.45:r;d+=(i?'L':'M')+(x+q*Math.cos(a)).toFixed(1)+','+(y+q*Math.sin(a)).toFixed(1)}return pa(d+'Z',c,OU,sw)};
 const au=(x,y,r)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="none" stroke="${OU}" stroke-width="${r*.34}"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.28}" fill="none" stroke="${YE}" stroke-width="${r*.19}"/>`;
 const raiosT=(t,c1,c2)=>rr(0,0,796,536,c1)+Array.from({length:12},(_,i)=>pa('M0,0L-90,-900L90,-900Z',c2,'',0,`transform="translate(398 268) rotate(${i*30+t*10})"`)).join('');

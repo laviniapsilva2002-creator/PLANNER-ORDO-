@@ -1,5 +1,5 @@
 # Trilha de "Catolico adora imagem?" e montagem dos quadros -> build/imagem.wav + build/imagem/*.jpg
-# uso: python3 edicao/imagem_som.py <pasta com fundo_tv.wav e reflexao.wav (fora do git)>
+# uso: python3 edicao/imagem_som.py <pasta com reflexao.wav (fora do git)>
 import sys,re,os,shutil,unicodedata; sys.path.insert(0,'edicao')
 from imagem_tempo import clipes,L,D,VIN,CHEGA
 import numpy as np, wave as wv
@@ -17,12 +17,12 @@ def caneta(t,d): n=int(d*SR); x=np.diff(lp(rg.normal(size=n+1),5)); u=np.arange(
 def papel(t): vento(t-.08,.28); som(t+.1,nota(170,.1,40),.14)
 def baque(t,v=1): som(t,nota(62,.5,9,(1,.4,.1),.004),.4*v)
 def sino(t,v=1): [som(t,nota(f,2.6,1.6,(1,.5,.3,.2)),.07*v) for f in(392,493.9,784)]
-TV=round((A[2]-1.35)*30)/30; V0=TV-4; SAI=A[8]-.35
+TV=round((A[2]-1.35)*30)/30; V0=TV-2.6; SAI=A[8]-.35
 def plim(t,v=1,f=660): [som(t+i*.07,nota(f*k,.35,9),.09*v) for i,k in enumerate((1,1.26,1.5))]
 def erro(t,v=1): n=int(.55*SR); u=np.arange(n)/SR; som(t,(np.sign(np.sin(2*np.pi*150*u))+np.sign(np.sin(2*np.pi*113*u)))*np.minimum(1,(.55-u)/.06),.05*v)
 def folha(t): vento(t,.5); som(t+.35,nota(150,.12,34),.16)
 pop(w(0,'Mito')-.12,1.2,420); pop(w(0,'verdade')-.12,1.2,620); vento(w(0,'Se')-.15,.35); folha(w(0,'leu',2)-.1); sino(w(1,'mesma')-.05,.8)
-vento(V0-.1,.5); baque(V0+1.35,.9); vento(TV-.2,.5); plim(TV+.55,.9); baque(A[2]+.02,.9); papel(w(2,'Deus')-.1); caneta(w(2,'para')-.05,w(2,'adorar')+.3-w(2,'para')); baque(w(2,'Está',2)-.05,1)
+vento(V0-.1,.5); baque(V0+.88,.9); vento(TV-.2,.5); plim(TV+.55,.9); baque(A[2]+.02,.9); papel(w(2,'Deus')-.1); caneta(w(2,'para')-.05,w(2,'adorar')+.3-w(2,'para')); baque(w(2,'Está',2)-.05,1)
 folha(w(3,'vira')-.05); plim(w(3,'Êxodo')-.05,.8); pop(w(3,'dois')-.08); pop(w(3,'querubins')+.05,1,620); sino(w(3,'Arca')-.05,1)
 vento(A[4]-.15,.5); baque(w(4,'serpente')-.08,1); sino(w(4,'curado')-.1,1.1); plim(w(4,'pecar')-.1,.5); vento(A[5]-.15,.5); vento(w(5,'incenso')-.1,1.2)
 baque(w(5,'quebrou')-.03,2); [som(w(5,'quebrou')+R_,nota(f,.4,11,(1,.6,.5)),.07) for R_,f in((0,523),(.05,831),(.11,1244),(.2,622),(.3,990))]; sino(w(5,'Deus')-.1,.9)
@@ -38,13 +38,9 @@ voz,ef=voz[:n],ef[:n]; t=np.arange(n)/SR; ip=lambda p,v:np.interp(t,p,v)[:,None]
 fal=uf((uf(np.abs(voz).max(1),int(.05*SR))>.012).astype(float),int(.35*SR)); fala=fal>.9; RV=r(voz,fala); prog=fala&(t<SAI)&((t<V0)|(t>TV)); rf=fala&(t>SAI+2)
 def le(nm,a,d): f=wv.open(f'{M}/{nm}.wav'); f.setpos(int(a*SR)); return np.frombuffer(f.readframes(int(d*SR)),'<i2').reshape(-1,2)/32768
 def poe(x,t0): y=np.zeros_like(voz); i=int(t0*SR); x=x[:len(y)-i]; y[i:i+len(x)]=x; return y
-DL=78.0; o=(-V0)%2.0; lpz=le('fundo_tv',16,DL+.05); m=int(DL*SR); e=np.linspace(0,1,len(lpz)-m)[:,None]; q=lpz[:m].copy(); q[:len(e)]=q[:len(e)]*e+lpz[m:]*(1-e); fu=q[(np.arange(n)+int(o*SR))%m]
-VI=10**((DBV-DB)/20); fu=fu*RV/r(fu,prog)*10**(DB/20)*ip([0,.25,V0-.15,V0+.05,TV-.35,TV+.25,SAI-.5,SAI+.6],[0,1,1,VI,VI,1,1,0])
-X=23.4; tr=T-X; ant=tr-SAI+1.0; assert 0<ant<X; lo=poe(le('reflexao',X-ant,ant),SAI)*ip([SAI,SAI+1.2,tr-.2,tr+1],[0,1,1,0])+poe(le('reflexao',0,X),tr)*ip([tr,tr+1],[0,1])
-FN=10**((DBF-DB)/20); lo=lo*RV/r(lo,rf)*10**(DB/20)*ip([B[11],B[11]+.6,OFFP-.03,OFFP+.05,OFFP+.7,OFFP+2,T-1.6,T-.05],[1,1.3,1.3,.5,.5,FN,FN,0])
-print('dB abaixo da voz: programa',round(20*np.log10(RV/r(fu,prog)),1),'conversa final',round(20*np.log10(RV/r(lo,rf)),1),'efeitos na fala',round(20*np.log10(RV/r(ef*.5,fala)),1),'duracao',round(T,2))
-x=(voz+fu+lo+ef*.5)*ip([0,T-.3,T],[1,1,0]); x=np.tanh(x*1.05); f=wv.open('edicao/build/imagem.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x/max(1,abs(x).max())*32000).astype('<i2').tobytes())
+exec(open('edicao/trilha_unica.py').read())
+x=(voz+fu+lo+ef)*ip([0,T-.3,T],[1,1,0]); x=np.tanh(x*1.05); f=wv.open('edicao/build/imagem.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x/max(1,abs(x).max())*32000).astype('<i2').tobytes())
 P='edicao/build/imagem'; shutil.rmtree(P,ignore_errors=True); os.makedirs(P); N=round(OFFP*30); a,b=round(V0*30),round(TV*30)
-for k in range(N): os.symlink(os.path.abspath(f'edicao/build/vinheta/{k-a:03d}.jpg' if a<=k<b else f'edicao/build/imagemf/{k:05d}.jpg'),f'{P}/{k:05d}.jpg')
+for k in range(N): os.symlink(os.path.abspath(f'edicao/build/vinheta/{round((k-a)*119/77):03d}.jpg' if a<=k<b else f'edicao/build/imagemf/{k:05d}.jpg'),f'{P}/{k:05d}.jpg')
 for k in range(round(FD*30)): os.symlink(os.path.abspath(f'edicao/build/final/{k:03d}.jpg'),f'{P}/{N+k:05d}.jpg')
 print('quadros',N,'vinheta',a,b)

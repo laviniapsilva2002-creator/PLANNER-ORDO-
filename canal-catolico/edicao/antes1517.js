@@ -2,7 +2,7 @@
 const A=L.map(l=>l.a),B=L.map(l=>l.b),NZ=s=>s.normalize('NFD').replace(/[^\w ]/g,'').toLowerCase(),PL=L.map(l=>l.s.split(' '));
 const w=(i,p,n=1)=>{const k=PL[i].findIndex(x=>NZ(x)==NZ(p)&&!--n);if(k<0)throw Error(i+' '+p);return L[i].w[k]};
 const RC=[274,955,1.07],RH=[804,1000,1],SC=[238,727,.6],SH=[838,745,.585],K=1.8;
-const TV=Math.round((A[3]-1.35)*30)/30,V0=TV-4,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
+const TV=Math.round((A[3]-1.35)*30)/30,V0=TV-2.6,VIN=V0,TUN=V0,CLI=-9,OFF=1e9,VOL=1e9,FIM=1e9,SAI=A[7]-.35;
 const et=(t,t0,y,s,cor=CR,z=60,x=540,c=OU)=>pop(t,t0,x,y,rr(x-s.length*z*.21-34,y-z*.72,s.length*z*.42+68,z*1.36,cor,22,OU,7)+T(x,y+z*.27,s,z,c));
 // ---------- artes
 const busca=t=>{const s='onde estava a Igreja?',n=Math.min(s.length,7+Math.floor(cl(t/1.5)*s.length));return jan(90,220,900,220,'santidade.com',rr(130,310,680,92,'#fff',46,OU,6)+rr(830,310,120,92,YE,46,OU,6)+`<circle cx="884" cy="350" r="17" fill="none" stroke="${OU}" stroke-width="8"/>`+pa('M897,363L913,380','none',OU,10)+T(170,374,s.slice(0,n)+(t%.8<.45?'|':''),62,OU,{a:'start'}),'#ff3f9e','#7a35d0')};

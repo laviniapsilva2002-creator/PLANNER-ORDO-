@@ -4,7 +4,7 @@ V='edicao/build/vozes5/'; SRV=48000
 le=lambda n:(lambda f:np.frombuffer(f.readframes(-1),'<i2')/32768)(wave.open(V+n+'.wav'))
 A={'c':le('carlo'),'h':le('chiara')}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
 COR={'h':[(.33,13.4),(14.02,23.95),(24.64,40.68),(41.5,51.97),(52.56,60.6)],'c':[(0,5.06),(5.68,17.1),(17.84,28.07),(28.73,35.49),(36.13,42.62)]}
-VIN=4.0; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
+VIN=2.6; CHEGA=1.35  # vinheta e chegada no estudio, entre a pergunta e o "Nao"
 R=[('h',.15,'"Constantino fundou a Igreja Católica." Essa frase tem um problema: quando o Constantino deu liberdade aos cristãos, a Igreja já tinha Papa. E não era o primeiro. Era o trigésimo segundo.'),
 ('c',.25,'Então me explica: como alguém funda uma coisa que já estava lá fazia quase 300 anos?'),
 ('h',.25+VIN+CHEGA,'No ano 303, o imperador Diocleciano mandou destruir igrejas e queimar as Escrituras. Ninguém manda destruir uma Igreja que ainda não existe.'),
