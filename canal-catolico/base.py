@@ -28,5 +28,5 @@ for n,v in(('s1',.6),('s3',2.2),('s5',4.5),('s8',8),('s16',17),('foco',1.7)): a(
 a('<filter id="tec" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".9 .5" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 2.4 -1"/><feComposite in2="SourceGraphic" operator="in"/></filter>')
 a('<filter id="veio" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .13" numOctaves="4" seed="8"/><feColorMatrix values="0 0 0 0 .13  0 0 0 0 .04  0 0 0 0 .06  0 0 0 3.4 -1.5"/><feComposite in2="SourceGraphic" operator="in"/></filter>')
 a('<filter id="grao" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="5"/><feColorMatrix type="saturate" values="0"/></filter>')
-lg('pr',(0,'#c9303c',1),(1,'#8d1d30',1)); lg('pf',(0,'#dba07a',1),(.5,'#f3c39b',1),(1,'#e3a883',1)); lg('pf2',(0,'#efbd94',1),(.5,'#f4c49c',1),(1,'#dfa07c',1))
+lg('pr',(0,'#c9303c',1),(1,'#8d1d30',1)); lg('pf',(0,'#dba07a',1),(.5,'#f3c39b',1),(1,'#e3a883',1)); lg('pf3',(0,'#d6946b',1),(.5,'#e9ab7f',1),(1,'#d99570',1)); lg('pf2',(0,'#efbd94',1),(.5,'#f4c49c',1),(1,'#dfa07c',1))
 a('<filter id="b"><feGaussianBlur stdDeviation="5"/></filter><filter id="b2"><feGaussianBlur stdDeviation="16"/></filter></defs>')
