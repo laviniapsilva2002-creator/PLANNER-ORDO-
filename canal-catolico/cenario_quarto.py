@@ -28,6 +28,60 @@ def guitarra(x,y,rot,s=1):
     rr(-20,118,40,10,'#d9def0',3,OU,2); [C(26,q,5,YE,2) for q in(112,128)]
     for k in range(4): L(f'M{-5+k*3.4},-250V122','#fff',.9,.9)
     E()
+def poster_friends(x,y):
+    """homenagem desenhada: sofa laranja, chafariz e luminaria"""
+    papel(x,y,276,366,-2,'#2a1a6a'); recorte('M0,0H276V366H0Z'); rr(0,0,276,366,'url(#ynoi)'); rr(0,0,276,250,'#2a1a7a',e='opacity=".45"')
+    for bx,bh in((-6,120),(40,150),(92,104),(140,140),(196,116),(240,156)):
+        rr(bx,250-bh,46,bh,'#22145e'); [rr(bx+7+q%3*12,250-bh+10+q//3*18,6,9,YE,1,e='opacity=".8"') for q in range(int(bh/18)*3) if R0.random()<.42]
+    rr(0,240,276,126,'#3f9a55'); a('<rect y="240" width="276" height="126" fill="url(#ptd)" opacity=".12"/>'); C(222,190,70,'url(#ysolar)')
+    # chafariz
+    F('M84,246H192L182,262H94Z','#c9cede'); L('M84,246H192L182,262H94Z',OU,2); rr(132,206,12,40,'#c9cede',0,OU,2); F('M108,200H168L156,214H120Z','#e4e8f4'); L('M108,200H168L156,214H120Z',OU,2)
+    L('M138,200V176M138,178C126,168 114,180 112,198M138,178C150,168 162,180 164,198M116,212C104,216 100,230 100,244M160,212C172,216 176,230 176,244','#bff0ff',4,.95)
+    # luminaria
+    L('M228,334V206',OU,7); L('M228,334V206','#e0a040',3.4); F('M208,208L217,170H239L248,208Z','#ffe98a'); L('M208,208L217,170H239L248,208Z',OU,2.4)
+    # sofa
+    soft('M34,346H228','#0c2a18',.7,'s5',14)
+    vol('M54,304V278C54,262 66,258 80,260C100,250 160,250 180,260C196,258 206,262 206,278V304Z','#f08a2a',[('M150,250H216V310H160Z','#9a3a10',.55,'s8'),('M70,268C100,258 150,258 186,266','#ffd8a0',.8,'s3',5)],2.8,OU); L('M130,258V300',OU,2)
+    vol('M34,292C34,278 58,278 60,294V312H200V294C202,278 226,278 226,292V336H34Z','#ee7a20',[('M170,280H236V340H180Z','#9a3a10',.55,'s8'),('M62,316H196','#ffd8a0',.8,'s3',5)],2.8,OU); L('M130,312V334M60,312V334M200,312V334',OU,2); L('M46,336v10M214,336v10',OU,6)
+    # caneca de cafe
+    E(); T(138,62,'FRIENDS',54,'#fff',MK,rot=-2,st='#1a0c40',sw=8); 
+    for k,c in enumerate((RE,'#35c8e8',YE,GR,OR,PK)): C(42+k*38,84-k*1.3,5.5,c,2)
+    fimpapel(276,366); fita(x+138,y,84,-3,'#7ff0e0')
+def poster_spn(x,y):
+    """homenagem desenhada: dois irmaos, estrada e carro preto antigo"""
+    papel(x,y,262,362,2,'#0e2a4a'); recorte('M0,0H262V362H0Z'); rr(0,0,262,362,'#123a5c'); C(131,142,120,'#2f8fa8',0,'opacity=".55"'); C(131,142,62,'#f4f0d0'); C(116,128,10,'#cfcab0'); C(150,160,14,'#cfcab0'); rr(0,60,262,200,'#000',e='filter="url(#nuv)" opacity=".7"')
+    q=Random(8)
+    for k in range(16):
+        tx=k*18-6; th=q.randint(60,120)
+        if 66<tx<200: th*=.4
+        F(f'M{tx-15},236L{tx},{236-th}L{tx+15},236Z','#0a1c30')
+    rr(0,232,262,130,'#0a1726'); F('M112,232H150L236,362H26Z','#24344a'); L('M131,236V246M131,254V268M131,336V352',YE,3.4)
+    silh(92,226,1.06,'#060e1a'); silh(172,222,1.16,'#060e1a')
+    # carro
+    soft('M66,324H196','#000',.8,'s5',12); F('M88,274C92,258 98,254 108,254H154C164,254 170,258 174,274Z','#16202e'); L('M88,274C92,258 98,254 108,254H154C164,254 170,258 174,274',OU,2); F('M96,272C99,262 103,259 110,259H152C159,259 163,262 166,272Z','#7fb0c8')
+    vol('M62,282C64,274 72,272 80,272H182C190,272 198,274 200,282V316H62Z','#141a26',[('M70,277H192','#c8dcec',.9,'s1',3)],2.4,'#05080e'); rr(68,286,126,16,'#cfd6e2',4,OU,1.6); rr(100,288,62,12,'#2a3444',1); [L(f'M{104+k*6},288v12','#cfd6e2',1.4) for k in range(10)]
+    for c in(76,92,170,186): C(c,294,15,'#fff2b0',0,'opacity=".35" filter="url(#s3)"'); C(c,294,6.4,'#fffbe0',1.6)
+    rr(64,308,134,8,'#e4e9f2',3,OU,1.4); rr(70,316,16,10,'#05080e',2); rr(176,316,16,10,'#05080e',2); E()
+    T(131,46,'SUPERNATURAL',27,'#f4f0d0',BW,st='#06101c',sw=7); T(131,72,'dois irmãos na estrada',21,'#a8e8ff',CV); fimpapel(262,362); fita(x+132,y+2,84,3,'#ffd02e')
+def foto_bts(x,y,w,rot):
+    h=round(w*.86); papel(x,y,w,h,rot,'#fffdf8'); H=h-32; recorte(f'M6,6h{w-12}v{H}h{12-w}Z'); W=w
+    rr(0,0,W,h,'#3a1490'); C(W/2,46,80,'#b45aff',0,'opacity=".7" filter="url(#s8)"')
+    for q,c in((20,PK),(62,'#7ff0ff'),(W-62,'#c9a0ff'),(W-20,PK)): F(f'M{q},0L{q-24},{h}H{q+24}Z',c,.32)
+    rr(W/2-34,8,68,22,'#1a0a4a',3,'#c9a0ff',2); T(W/2,25,'BTS',21,'#fff',BW)
+    for k in range(7): silh(27+k*24,55-abs(k-3)*1.2,.27,'#14063a',(3,0,2,3,0,2,3)[k])
+    rr(0,64,W,7,'#14063a'); L(f'M0,65H{W}','#ff9ae0',2)
+    for k in range(26): px=R0.randint(4,W-4); py=R0.randint(78,100); C(px,py+8,6,'#1c0a4a'); L(f'M{px+5},{py+4}v-9','#e8d0ff',1.6); C(px+5,py-7,3.4,'#e0b0ff')
+    # Carlo
+    G(f'transform="translate({W*.34:.0f} 104) scale(1.12)"'); F('M-34,62C-34,22 -16,19 0,19S34,22 34,62Z','#d22c38'); L('M-34,62C-34,22 -16,19 0,19S34,22 34,62',OU,1.7); rr(-34,38,68,7,'#fff'); rr(-6,10,12,12,'#eab48c'); F('M-12,20L0,30L12,20L8,16H-8Z','#22305e'); a(f'<ellipse rx="16" ry="18.5" fill="#f3c39b" stroke="{OU}" stroke-width="1.7"/>')
+    for k in range(17): t=math.pi*(1+k/16); C(round(17*math.cos(t),1),round(-5+15*math.sin(t),1),6,'#3d251c',1.2)
+    for k in range(6): C(-12+k*5,-12,4.8,('#3d251c','#5a3828')[k%2],1)
+    L('M-10,-4q4,-3 7,0M4,-4q4,-3 7,0','#2b1713',2.2); L('M-7,1v2M7,1v2',OU,3); F('M-8,8Q1,18 9,7Z','#fff'); L('M-8,8Q1,18 9,7Z',OU,1.5); E()
+    # Chiara
+    G(f'transform="translate({W*.68:.0f} 108) scale(1.08)"'); F('M-22,-4C-24,-34 24,-34 22,-4L26,27H-26Z','#3a2018'); L('M-22,-4C-24,-34 24,-34 22,-4L26,27H-26Z',OU,1.7); F('M-34,62C-34,24 -16,20 0,20S34,24 34,62Z','#eab036'); L('M-34,62C-34,24 -16,20 0,20S34,24 34,62',OU,1.7); F('M-11,20H11L8,62H-8Z','#f8f5ee'); L('M-9,30H9M-9,39H9','#5b98c8',3); rr(-5,11,10,12,'#d99570'); a(f'<ellipse rx="15" ry="17.5" fill="#e9ab7f" stroke="{OU}" stroke-width="1.6"/>'); F('M-17,2C-20,-26 20,-26 17,2C13,-8 8,-14 2,-15C-6,-14 -13,-8 -17,2Z','#4a2a1c')
+    L('M-10,-4q4,-3 7,0M4,-4q4,-3 7,0','#2b1713',1.9); L('M-7,1v2M7,1v2',OU,3); [C(q,7,.9,'#a05a3a') for q in(-10,-7,7,10)]; F('M-8,8Q0,18 8,8Z','#fff'); L('M-8,8Q0,18 8,8Z',OU,1.5); C(-14,-12,3.4,PK,1.2); E()
+    # bastoes de luz
+    for bx,by,ro in((22,112,-14),(W-22,112,14)): G(f'transform="translate({bx} {by}) rotate({ro})"'); C(0,-14,17,'#d9a0ff',0,'opacity=".6" filter="url(#s3)"'); rr(-3.4,-4,6.8,30,'#2a1a4a',2,OU,1.2); C(0,-14,10,'#f0dcff',2); E()
+    E(); T(w/2,h-7,'nós no show do BTS!!',22,PU,CV); F(f'M0,0H{w*.5}L{w*.2},{h}H0Z','#fff',.1); L(f'M0,0H{w}V{h}H0Z',OU,1.5,.75); E()
 def parede_q():
     a('<rect x="-20" y="-20" width="1120" height="1960" fill="#b02a92"/>'); G('filter="url(#s1)"'); a('<rect x="-20" y="-20" width="1120" height="1240" fill="url(#ypar)"/><rect x="-20" y="-20" width="1120" height="1240" fill="#000" filter="url(#papel)" opacity=".13"/>')
     # luz da janela na parede
@@ -37,16 +91,11 @@ def parede_q():
     rr(-20,1120,1120,520,'url(#ypainel)')
     for x in range(-20,1100,112): rr(x,1146,108,500,'url(#ypainel)',5); L(f'M{x+4},1150V1600','#8fb0ff',2.5,.5); L(f'M{x+108},1148V1600','#0e1a60',4,.65)
     rr(-20,1112,1120,30,'#ffd84a',0,OU,2.5); L('M-20,1118H1100','#fff8c0',3,.9); soft('M-20,1152H1100','#0a1040',.6,'s5',12)
-    # poster da banda
-    papel(46,166,276,366,-2,'url(#ysol)'); recorte('M0,0H276V366H0Z'); raios(138,224,340,'#fff2a0',16,.3); a('<rect y="170" width="276" height="196" fill="url(#ptd)" opacity=".14"/>'); C(138,206,82,'#ffe94a')
-    silh(66,258,1.16,'#5a1286',2); silh(212,260,1.16,'#5a1286',3); silh(138,266,1.5,'#2a0a5a',1); F('M0,332C60,314 210,314 276,332V366H0Z','#2a0a5a'); E(); T(138,66,'MARÉ ALTA',46,'#fff',SH,rot=-3,st='#5a1286',sw=9); T(138,356,'AO VIVO • VERÃO 2003',23,YE,VT); fimpapel(276,366); fita(184,166,84,-3,'#7ff0e0')
+    poster_friends(46,166)
     # fotos da vida deles
-    fotod(372,176,156,-4,'praia','12 01 03'); fotod(546,166,156,3,'festa','28 06 03'); fotod(380,316,156,3,'viagem','19 07 02'); fotod(552,308,156,-3,'show','04 10 03')
-    for x,y,c in((452,180,YE),(626,168,'#7ff0ff'),(456,320,'#fff'),(628,312,YE)): C(x,y,6.5,c,3); C(x-2,y-2,2,'#fff')
-    # poster de filme
-    papel(764,150,262,362,2,'url(#ynoi)'); recorte('M0,0H262V362H0Z')
-    for _ in range(40): C(round(R0.uniform(4,258)),round(R0.uniform(4,170)),R0.choice([.8,1.2,1.8]),'#fff')
-    C(131,226,64,YE); F('M0,258C50,234 100,254 144,242S222,236 262,252V362H0Z','#3a1470'); F('M0,286C70,268 166,294 262,274V362H0Z','#22094e'); silh(108,238,.8,'#16063a',0); silh(154,238,.78,'#16063a',3); L('M70,362L122,280M196,362L146,280',YE,3,.8); E(); T(131,58,'A ÚLTIMA',37,YE,BW,st='#3a0a5a',sw=7); T(131,102,'FITA',50,PK,BW,st='#fff',sw=6); T(131,342,'uma história de amizade',25,'#fff',CV); fimpapel(262,362); fita(896,152,84,3,'#ffd02e')
+    fotod(372,176,156,-4,'praia','12 01 03'); fotod(546,166,156,3,'festa','28 06 03'); fotod(380,316,156,3,'viagem','19 07 02'); foto_bts(548,302,198,-3); fita(566,316,54,-42,'#ffe98a')
+    for x,y,c in((452,180,YE),(626,168,'#7ff0ff'),(456,320,'#fff')): C(x,y,6.5,c,3); C(x-2,y-2,2,'#fff')
+    poster_spn(764,150)
     guitarra(98,908,5,1.04)
     # cruz pequena
     soft('M556,590V690M524,622H588','#3a0640',.6,'s5',12); madeira(545,578,13,112,True,3); madeira(517,608,69,13,False,3)
