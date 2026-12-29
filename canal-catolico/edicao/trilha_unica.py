@@ -1,6 +1,7 @@
 # Mistura padrao do canal (pedido de 29/12/2026): o instrumental da reflexao toca o video todo, em volta;
 # mais alto na vinheta, um pouco mais presente na conversa final e na tela do computador; efeitos sempre abaixo da voz.
 # usada com exec pelos *_som.py, depois de voz, ef, RV, fala, V0, TV, SAI, B, OFFP e T.
+exec(open('edicao/entrada_som.py').read())
 MU=dict(programa=-22,vinheta=-10,conversa=-19,tela=-11); EFV=.32; TETO_FALA,TETO=-15,-9
 CIC,CRU=21.4,1.8; tr=T-23.4; mu=np.zeros_like(voz); q0=tr
 while q0>-23.2:

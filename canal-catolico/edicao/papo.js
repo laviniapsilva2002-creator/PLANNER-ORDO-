@@ -59,11 +59,11 @@ const espera=t=>{const u=io((t-A[12])/1.6);return rr(-60,-300,1200,2400,'#2a3aa8
 const MK={abitene:[[A[6]-.15,...LL(12,39),1],[w(6,'esqueceram'),...LL(9.6,36.9),1.7]]},N1={esc:.38,noite:1};CID.abitene=[...LL(9.7,36.6),'ABITENE',1];
 const MP={abitene:t=>pino(t,'roma',0,.8,CY)+pino(t,'abitene',w(6,'Abitene')-.1,.95)};
 const P=[
-pl(0,'R',{ce:'c_cam',he:'h_dele',z:CUc(1.45,1.55),gf:frase}),
+pl(0,'R',{ce:'c_cam',he:'h_dele',z:CUc(1.45,1.55),gf:frase,nome:'c',ta:.35,ty:1180}),
 pl(w(0,'Quem')-.12,'R',{ce:'c_cam',he:'h_dele',z:CUc(2.2,2.35)}),
 pl(A[1]-.12,'G',{gb:abre,frio:1}),
 pl(TV,'S',{ce:'c_dela',he:'h_dele',z:[1.25,540,820,1.03,540,960],anda:1,tel:telaP}),
-pl(A[2]-.1,'S',{ce:'c_cam',he:'h_dele',z:[1.12,520,950,1.22,490,940],tel:telaP,nome:'c'}),
+pl(A[2]-.1,'S',{ce:'c_cam',he:'h_dele',z:[1.12,520,950,1.22,490,940],tel:telaP}),
 pl(w(2,'Muita')-.12,'S',{ce:'c_cam',he:'h_dele',z:[1.05,540,950,1.12,520,945],tel:telaB(['“Deus está em','todo lugar.”'],82)}),
 pl(w(2,'eu')-.12,'G',{gb:quarto}),
 pl(A[3]-.12,'S',{ce:'c_dela',he:'h_cam',z:SCh(1.8,1.95),tel:telaT('E TEM QUE','REZAR',RX),nome:'h'}),

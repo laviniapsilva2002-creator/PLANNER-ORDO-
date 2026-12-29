@@ -42,6 +42,6 @@ def poe(x,t0): y=np.zeros_like(voz); i=int(t0*SR); x=x[:len(y)-i]; y[i:i+len(x)]
 exec(open('edicao/trilha_unica.py').read())
 x=(voz+fu+lo+ef)*ip([0,T-.3,T],[1,1,0]); x=np.tanh(x*1.05); f=wv.open('edicao/build/constantino.wav','wb'); f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((x/max(1,abs(x).max())*32000).astype('<i2').tobytes())
 P='edicao/build/constantino'; shutil.rmtree(P,ignore_errors=True); os.makedirs(P); N=round(OFFP*30); a,b=round(V0*30),round(TV*30)
-for k in range(N): os.symlink(os.path.abspath(f'edicao/build/vinheta/{round((k-a)*119/77):03d}.jpg' if a<=k<b else f'edicao/build/constantinof/{k:05d}.jpg'),f'{P}/{k:05d}.jpg')
+for k in range(N): os.symlink(os.path.abspath(f'{PE}/{k-a+NE:05d}.jpg' if a-NE<=k<a else f'edicao/build/vinheta/{round((k-a)*119/77):03d}.jpg' if a<=k<b else f'edicao/build/constantinof/{k if k<a else k-NE:05d}.jpg'),f'{P}/{k:05d}.jpg')
 for k in range(round(FD*30)): os.symlink(os.path.abspath(f'edicao/build/final/{k:03d}.jpg'),f'{P}/{N+k:05d}.jpg')
 print('quadros',N,'vinheta',a,b)
