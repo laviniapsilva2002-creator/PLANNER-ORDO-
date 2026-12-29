@@ -45,6 +45,10 @@ const CAPA={
   r+=G(540,985,-3,1.35,busto('constantino'),'som')+gente('carlo','aponta','c_firm_c',240,1375,1.4,-3)+gente('chiara','cintura','h_prov_c',842,1380,1.4,3);
   r+=G(540,300,-2,1,rasg(500,84,YE,5,T(0,21,'ARQUIVO CELESTIAL',64,OU)),'som');
   return r+G(540,482,-2,1,pal('NÃO FOI',700,170,'#fff',{p:14}))+G(540,655,-2,1,pal('CONSTANTINO',960,240,YE,{p:18}))},
+ kolbe(){let r=rr(0,0,1080,1920,'#ffc21a')+raios(540,1150,22,1500,'#ffd34f')+G(540,1720,2,1,rasg(1300,900,'#e8283c',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
+  r+=G(540,300,-2,1,rasg(500,84,'#e8283c',5,T(0,21,'ÍDOLOS DO CÉU',64,'#fff')),'som')+G(540,995,3,1.35,busto('kolbe'),'som');
+  r+=gente('carlo','solto','c_firm_c',240,1385,1.4,-4)+gente('chiara','cintura','h_firm_c',842,1390,1.4,4);
+  return r+G(540,480,-2,1,pal('MORREU NO',860,165,'#fff',{p:14}))+G(540,665,-2,1,pal('LUGAR DELE',940,210,'#ff3f9e',{p:18}))},
  ceu(){let r=rr(0,0,1080,1920,'url(#ceu)')+`<g opacity=".28">${raios(540,1150,22,1500,'#fff')}</g>`;
   r+=rr(-20,1180,1120,800,'#fff')+G(545,1130,0,1,nuvem(1.3))+G(120,1150,0,1,nuvem(1.25))+G(985,1160,0,1,nuvem(1.2))+rr(-20,1080,1120,860,'url(#mb2)');
   r+=G(540,312,-2,.8,G(-215,30,8,.98,asa(-1))+G(215,30,-8,.98,asa(1))+rr(-245,-92,490,196,'#fff',40,OU,9)+rr(-222,-70,444,152,'#1c0d5c',24)+T(0,-14,'PERGUNTA',76,'#7ff0ff')+T(0,62,'PRO CÉU',82,YE));
