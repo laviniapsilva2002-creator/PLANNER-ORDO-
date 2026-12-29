@@ -49,6 +49,11 @@ const CAPA={
   r+=G(540,300,-2,1,rasg(500,84,'#e8283c',5,T(0,21,'ÍDOLOS DO CÉU',64,'#fff')),'som')+G(540,995,3,1.35,busto('kolbe'),'som');
   r+=gente('carlo','solto','c_firm_c',240,1385,1.4,-4)+gente('chiara','cintura','h_firm_c',842,1390,1.4,4);
   return r+G(540,480,-2,1,pal('MORREU NO',860,165,'#fff',{p:14}))+G(540,665,-2,1,pal('LUGAR DELE',940,210,'#ff3f9e',{p:18}))},
+ imagem(){let r=rr(0,0,1080,1920,'#18b878')+raios(540,1150,22,1500,'#25c788')+G(270,960,0,1,rasg(590,2100,'#e8283c',14,rr(-400,-1100,800,2200,'url(#mt)')),'som');
+  r+=selo(YE,OU)+G(540,470,-2,1,pal('CATÓLICO ADORA',960,150,'#fff',{p:14}))+G(540,665,-2,1,pal('IMAGEM?',900,240,YE,{p:20}));
+  const bt=(c,d)=>ci(0,14,128,OU)+ci(0,0,128,c,OU,12)+pa('M-92,-44A104,104 0 0 1 -20,-100','none','#fff',14,'opacity=".7"')+pa(d,'none',OU,56)+pa(d,'none','#fff',34);
+  r+=G(262,975,-7,.92,bt('#ff5a6a','M-46,-46L46,46M46,-46L-46,46'),'ade')+G(818,975,7,.92,bt('#3fe09a','M-56,4L-14,46L58,-42'),'ade');
+  return r+gente('carlo','pensa','c_desv_c',272,1345,1.4,-4)+gente('chiara','cintura','h_prov_c',830,1350,1.4,4)},
  ceu(){let r=rr(0,0,1080,1920,'url(#ceu)')+`<g opacity=".28">${raios(540,1150,22,1500,'#fff')}</g>`;
   r+=rr(-20,1180,1120,800,'#fff')+G(545,1130,0,1,nuvem(1.3))+G(120,1150,0,1,nuvem(1.25))+G(985,1160,0,1,nuvem(1.2))+rr(-20,1080,1120,860,'url(#mb2)');
   r+=G(540,312,-2,.8,G(-215,30,8,.98,asa(-1))+G(215,30,-8,.98,asa(1))+rr(-245,-92,490,196,'#fff',40,OU,9)+rr(-222,-70,444,152,'#1c0d5c',24)+T(0,-14,'PERGUNTA',76,'#7ff0ff')+T(0,62,'PRO CÉU',82,YE));
