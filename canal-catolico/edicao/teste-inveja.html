@@ -1,0 +1,73 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="build/fontes.css"><style>
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#2a1030;font-family:Montserrat;font-weight:800;color:#2a1030}
+.abs{position:absolute}.stage{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:0 0}.stage img{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.win{position:absolute;background:#fffaf2;border:5px solid #2a1030;border-radius:14px;box-shadow:0 18px 40px #3a064099,0 4px 0 #2a1030;overflow:hidden}
+.tt{height:50px;background:linear-gradient(90deg,#2346d8,#7a35d0 60%,#ff3f9e);border-bottom:4px solid #2a1030;color:#fff;font:34px/46px VT323;padding-left:18px;position:relative;box-shadow:inset 0 3px 0 #ffffff66;white-space:nowrap}
+.bt{position:absolute;right:10px;top:7px;display:flex;gap:7px}.bt i{width:32px;height:30px;border:3px solid #2a1030;border-radius:7px;display:block;position:relative}
+.bt i:nth-child(1){background:#ffd02e}.bt i:nth-child(2){background:#7ff0e0}.bt i:nth-child(3){background:#ff3f9e}
+.bt i:nth-child(1):after{content:"";position:absolute;left:6px;right:6px;bottom:5px;height:4px;background:#2a1030}.bt i:nth-child(2):after{content:"";position:absolute;inset:5px 6px;border:3px solid #2a1030}
+.bt i:nth-child(3):before,.bt i:nth-child(3):after{content:"";position:absolute;left:4px;right:4px;top:10px;height:4px;background:#fff;transform:rotate(45deg)}.bt i:nth-child(3):after{transform:rotate(-45deg)}
+.btn{background:linear-gradient(#fff,#d9d4f4);border:4px solid #2a1030;border-radius:12px;text-align:center;box-shadow:inset 0 -5px 0 #b4aee0}
+.vt{font-family:VT323;font-weight:400}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 95% 70% at 50% 48%,#0000 60%,#2a063c99)}
+</style></head><body>
+<div id="cam" class="abs" style="width:1080px;height:1920px;transform-origin:0 0"><div class="stage" id="S1"></div><div id="vig"></div></div>
+<div id="brow" class="win"><div class="tt">fotolegal - navegador<span class="bt"><i></i><i></i><i></i></span></div>
+ <div id="bar" style="height:62px;background:#d9d4f4;border-bottom:4px solid #2a1030;padding:9px 14px;display:flex;gap:10px"><div class="btn vt" style="width:52px;font-size:34px;line-height:30px">&lt;</div><div class="btn vt" style="width:52px;font-size:34px;line-height:30px">&gt;</div><div class="vt" style="flex:1;background:#fff;border:3px solid #2a1030;border-radius:8px;font-size:33px;line-height:34px;padding-left:12px">www.fotolegal.com.br/gabi<span id="carr" style="float:right;padding-right:12px;color:#7a35d0"></span></div></div>
+ <div style="position:relative;height:1800px;background:#7fd8ff"><div class="abs" style="inset:0;background:radial-gradient(#fff 3px,#0000 4px) 0 0/34px 34px;opacity:.35"></div>
+ <div class="abs" style="left:30px;top:22px;font:64px Shrikhand;color:#ff3f9e;-webkit-text-stroke:10px #fff;paint-order:stroke">fotolegal</div>
+ <div class="abs vt" style="right:36px;top:30px;background:#ffd02e;border:4px solid #2a1030;border-radius:12px;padding:0 16px;font-size:36px">perfil: gabi</div>
+ <div id="pg" class="abs" style="left:24px;right:24px;top:112px"></div></div></div>
+<div id="task" class="abs" style="left:0;width:1080px;height:92px;top:1828px;background:linear-gradient(#5a7cff,#2346d8);border-top:5px solid #2a1030"><div class="abs btn" style="left:14px;top:10px;width:190px;height:66px;background:linear-gradient(#8af08a,#2fb457);font-size:32px;line-height:54px">menu</div><div class="abs vt" id="tsk" style="left:224px;top:12px;width:330px;height:62px;background:#1b2f9c;border:3px solid #2a1030;border-radius:10px;color:#fff;font-size:34px;line-height:54px;padding-left:16px">fotolegal</div><div class="abs vt" style="right:22px;top:16px;color:#fff;font-size:44px">10:08</div></div>
+<div id="web" class="win" style="left:200px;top:1366px;width:680px;height:440px"><div class="tt">carlo_e_chiara.exe<span class="bt"><i></i><i></i><i></i></span></div><div style="position:relative;height:386px;overflow:hidden"><div class="stage" id="S2" style="transform:translate(-132px,-632px) scale(.84)"></div></div></div>
+<div id="pops"></div>
+<div id="load" class="win" style="left:210px;top:400px;width:660px;height:236px"><div class="tt">conectando...</div><div class="vt" style="font-size:42px;padding:18px 26px 10px">abrindo a vida dos outros</div><div style="margin:0 26px;height:62px;border:4px solid #2a1030;border-radius:10px;background:#fff;padding:6px;display:flex;gap:6px" id="blk"></div></div>
+<div id="msn" class="win" style="left:90px;top:760px;width:900px;height:436px"><div class="tt" style="background:linear-gradient(90deg,#2fb457,#35c8e8)">conversa com chiara<span class="bt"><i></i><i></i><i></i></span></div><div style="padding:20px 30px"><div class="vt" style="font-size:40px;color:#7a35d0">chiara diz:</div><div id="msg" style="font-size:46px;line-height:1.22;height:178px;margin-top:4px"></div><div class="vt" style="border:4px solid #2a1030;border-radius:10px;background:#fff;font-size:36px;height:62px;line-height:52px;padding-left:16px;color:#7a6a90" id="dig"></div></div></div>
+<div id="dlg" class="win" style="left:140px;top:700px;width:800px;height:440px"><div class="tt" style="background:linear-gradient(90deg,#ea2f3c,#ff8420)">aviso<span class="bt"><i></i><i></i><i></i></span></div><div class="abs" style="left:36px;top:98px;width:112px;height:112px;border-radius:60px;background:#ffd02e;border:5px solid #2a1030;font:78px/100px 'Bowlby One';text-align:center">!</div><div class="abs" style="left:180px;top:86px;width:580px;font-size:42px;line-height:1.2">Continuar comparando a sua vida com a melhor foto dos outros?</div><div id="sim" class="abs btn" style="left:120px;top:304px;width:250px;height:92px;font-size:42px;line-height:76px">Sim</div><div id="nao" class="abs btn" style="left:430px;top:304px;width:250px;height:92px;font-size:42px;line-height:76px">Não</div></div>
+<div id="cap" class="win" style="left:80px;width:920px"><div class="tt"><span id="who"></span><span class="bt"><i></i><i></i><i></i></span></div><div id="txt" style="padding:20px 34px 26px;font-size:54px;line-height:1.16;text-align:center"></div></div>
+<svg id="rip" class="abs" width="200" height="200" viewBox="-100 -100 200 200"></svg>
+<svg id="cur" class="abs" width="96" height="120" viewBox="-6 -6 96 120" style="filter:drop-shadow(5px 8px 5px #2a103088)"><path d="M0,0V78L19,61L32,92L47,86L34,56L60,54Z" fill="#fff" stroke="#2a1030" stroke-width="7" stroke-linejoin="round"/></svg>
+<script>
+const $=i=>document.getElementById(i),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),out=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function palco(s){const m={};const add=n=>{const i=new Image();i.src='build/'+n+'.png';s.appendChild(i);return i};m.par=add('parede');for(const q of['carlo','chiara']){m[q]={};for(const b of[0,1,2])for(const o of[0,1])m[q][''+b+o]=add(q+b+o)}m.br=add('braco');m.me=add('mesa');return m}
+const P1=palco($('S1')),P2=palco($('S2'));
+// falas: [quem, inicio, fim, partes]
+const FALA=[['chiara',.35,2.5,[['Carlo, ',0],['sai da internet!',1]]],['carlo',4.9,7.0,[['Olha isso. ',0],['A vida dela é perfeita.',1]]],['carlo',15.9,17.5,[['Fechar a janela ',0],['é fácil.',1]]],['carlo',17.7,20.2,[['E fechar ',0],['a inveja?',1]]]];
+const TALK={chiara:[[.4,1.8],[10.2,12.6]],carlo:[[5,6.7],[16,17.2],[17.8,18.9]]};
+const PIS={carlo:[1.3,4.4,8.4,11.6,15.7,19.4],chiara:[2.6,6.0,9.6,13.4,16.8,19.6]};
+function rosto(m,t){for(const q of['carlo','chiara']){const f=TALK[q].some(([a,b])=>t>a&&t<b)&&Math.sin(t*2*Math.PI*4.3)+.5*Math.sin(t*2*Math.PI*2.7)>-.15;let b=f?1:0;if(!f&&q=='carlo'&&t>7&&t<19.2)b=2;if(!f&&q=='chiara'&&t>17.9)b=2;const o=PIS[q].some(p=>t>p&&t<p+.13)?1:0;for(const k in m[q])m[q][k].style.visibility=k==''+b+o?'visible':'hidden';
+ const y=Math.sin(t*2.1+(q=='carlo'?0:1.6))*2.6+(f?Math.sin(t*17)*1.4:0);for(const k in m[q])m[q][k].style.transform=`translateY(${y}px)`;if(q=='carlo')m.br.style.transform=`translateY(${y+(f?Math.sin(t*9)*4:0)}px)`}}
+// pagina e fotos
+const FT=['praia','festa','viagem','show','praia','festa'];$('pg').innerHTML=FT.map((f,i)=>`<div class="abs" style="left:${(i%3)*33.6}%;top:${Math.floor(i/3)*312}px;width:32%;height:298px;background:#fff;border:4px solid #2a1030;border-radius:8px;overflow:hidden"><div class="th" style="overflow:hidden;height:100%"><img src="build/f_${f}.png" style="width:100%"><div class="vt" style="font-size:32px;padding-left:10px;color:#e0217f">${['312','540','987','401','355','620'][i]} comentários</div></div></div>`).join('');
+const POP=[['praia','melhor verão da VIDA',50,250,7.25,-2],['festa','só gente linda',350,480,8.2,2],['viagem','viajando de novo!!',130,690,9.1,-1]];
+$('pops').innerHTML=POP.map(p=>`<div class="win pop" style="left:${p[2]}px;top:${p[3]}px;width:660px"><div class="tt">foto_${p[0]}.jpg<span class="bt"><i></i><i></i><i></i></span></div><img src="build/f_${p[0]}.png" style="width:100%;display:block"><div style="height:86px;position:relative"><div class="abs" style="left:22px;top:18px;font-size:33px">${p[1]}</div><div class="abs btn" style="right:16px;top:12px;width:180px;height:60px;font-size:28px;line-height:48px;background:linear-gradient(#ffe98a,#ffb52e)">próxima</div></div></div>`).join('');
+$('blk').innerHTML=Array(14).fill('<div style="flex:1;border-radius:4px"></div>').join('');
+const CLK=[3.0,3.18,6.75,8.05,8.95,14.75];
+const CUR=[[2.0,1130,1500],[2.85,196,1470],[3.6,196,1470],[4.3,560,980],[6.0,560,980],[6.62,190,480],[7.35,190,480],[7.95,610,850],[8.25,610,850],[8.85,912,1080],[9.2,912,1080],[9.9,960,1290],[13.3,960,1290],[13.85,390,1072],[14.2,390,1072],[14.62,700,1072],[15.05,700,1072],[15.8,900,1500],[16.4,1130,1600]];
+function cursor(t){let k=0;while(k<CUR.length-2&&t>CUR[k+1][0])k++;const[a,b]=[CUR[k],CUR[k+1]],u=io((t-a[0])/(b[0]-a[0]));let x=a[1]+(b[1]-a[1])*u,y=a[2]+(b[2]-a[2])*u-Math.sin(u*Math.PI)*Math.min(60,Math.hypot(b[1]-a[1],b[2]-a[2])*.1);if(t>13.85&&t<14.2)x+=Math.sin(t*46)*7;return[x,y]}
+function win(e,t,a,b,o='50% 60%'){const v=t>=a&&t<b+.16;e.style.display=v?'':'none';if(!v)return;const s=t<b?.55+.45*back((t-a)/.24):1-.5*cl((t-b)/.16);e.style.transform=`rotate(${e.dataset.r||0}deg) scale(${s})`;e.style.transformOrigin=o;e.style.opacity=t<b?cl((t-a)/.1):1-cl((t-b)/.16)}
+const mix=(a,b,u)=>a+(b-a)*u;
+window.render=t=>{
+ rosto(P1,t);rosto(P2,t);
+ // camera
+ let z=1+.035*io(t/2.4),fx=540,fy=1000;const zc=io((t-2.4)/.7)*(1-io((t-3.7)/.8));z+=.2*zc;fx=mix(540,220,zc);fy=mix(1000,1420,zc);const zf=io((t-15.7)/4.2);if(t>15.4){z=1.02+.14*zf;fx=mix(540,430,zf);fy=1080}
+ const sh=[3.02,14.8].reduce((q,c)=>q+(t>c&&t<c+.2?Math.sin((t-c)*90)*5*(1-(t-c)/.2):0),0);
+ $('cam').style.transform=`translate(${fx*(1-z)+sh}px,${fy*(1-z)}px) scale(${z})`;
+ // navegador
+ const B=$('brow'),bo=4.45,bm=6.9,bc=15.3,v=t>=bo&&t<bc+.45;B.style.visibility=v?'visible':'hidden';
+ if(v){const m=io((t-bm)/.45);let R=[mix(40,0,m),mix(110,0,m),mix(1000,1080,m),mix(640,1834,m)];B.style.left=R[0]+'px';B.style.top=R[1]+'px';B.style.width=R[2]+'px';B.style.height=R[3]+'px';B.style.borderRadius=mix(14,0,m)+'px';const s=t<bc?out((t-bo)/.32):1-io((t-bc)/.42);B.style.transformOrigin=`${176-R[0]}px ${1480-R[1]}px`;B.style.transform=`scale(${Math.max(.02,s)})`;B.style.opacity=cl(s*4)}
+ $('task').style.transform=`translateY(${100*(1-out((t-7.1)/.3)+io((t-15.3)/.3))}px)`;$('task').style.visibility=t>7&&t<15.7?'visible':'hidden';
+ document.querySelectorAll('.th').forEach((e,i)=>{const u=cl((t-4.95-i*.2)/.55);e.style.height=Math.floor(u*9)/9*100+'%';e.parentNode.style.background='#fff'});
+ const pc=Math.round(cl((t-4.7)/1.7)*100);$('carr').textContent=pc<100?pc+'%':'pronto';
+ win($('load'),t,3.35,4.4);[...$('blk').children].forEach((e,i)=>e.style.background=t>3.45+i*.062?['#ff3f9e','#ffd02e','#35c8e8','#7a35d0'][i%4]:'#eee6f8');
+ win($('web'),t,7.4,15.2);
+ document.querySelectorAll('.pop').forEach((e,i)=>{e.dataset.r=POP[i][5];win(e,t,POP[i][4],15.12-i*.1,'80% 90%');e.style.filter=`brightness(${1-.38*io((t-10)/.3)})`});
+ win($('msn'),t,10.05,15.0);const M='Você está comparando o seu dia inteiro com a melhor foto dela.';const n=Math.floor(cl((t-10.35)/2.2)*M.length);const h=M.slice(0,n),q=M.indexOf('a melhor');$('msg').innerHTML=h.slice(0,q)+(n>q?`<span style="color:#e0217f">${h.slice(q)}</span>`:'');$('dig').textContent=t>12.65?'carlo está digitando'+'.'.repeat(1+Math.floor(t*3)%3):(Math.floor(t*2)%2?'|':'');
+ win($('dlg'),t,13.15,14.9);$('sim').style.background=t>13.8&&t<14.3?'linear-gradient(#fff,#ffd8a0)':'';$('nao').style.background=t>14.55?(t>14.73&&t<14.86?'#ff8cc4':'linear-gradient(#fff,#ffc2e0)'):'';
+ // legenda
+ const f=FALA.find(f=>t>=f[1]&&t<f[2]+.16),K=$('cap');K.style.display=f?'':'none';if(f){$('who').textContent=f[0]+' diz:';const cs=['#2a1030','#e0217f'];let k=0;$('txt').innerHTML=f[3].map(([s,c])=>`<span style="color:${cs[c]}">`+s.split(/(?<= )/).map(w=>{const u=cl((t-f[1]-.1-k++*.16)/.12);return`<span style="display:inline-block;white-space:pre;opacity:${u};transform:translateY(${(1-u)*16}px)">${w}</span>`}).join('')+'</span>').join('');K.style.top='auto';K.style.bottom='58px';win(K,t,f[1],f[2],'50% 100%')}
+ // cursor
+ const[x,y]=cursor(t),pr=CLK.some(c=>t>c-.05&&t<c+.07);$('cur').style.visibility=t>2&&t<16.4?'visible':'hidden';$('cur').style.left=x-6+'px';$('cur').style.top=y-6+'px';$('cur').style.transformOrigin='6px 6px';$('cur').style.transform=`scale(${pr?.82:1})`;
+ const c=[...CLK].reverse().find(c=>t>=c&&t<c+.35),r=$('rip');if(c!=null){const[a,b]=cursor(c),u=(t-c)/.35;r.style.left=a-100+'px';r.style.top=b-100+'px';let g='';for(let i=0;i<8;i++){const w=i*Math.PI/4+.2,p=26+44*out(u),l=22*(1-u);g+=`<line x1="${Math.cos(w)*p}" y1="${Math.sin(w)*p}" x2="${Math.cos(w)*(p+l)}" y2="${Math.sin(w)*(p+l)}" stroke="${i%2?'#ffd02e':'#fff'}" stroke-width="8" stroke-linecap="round"/>`}r.innerHTML=g}else r.innerHTML='';
+};render(0);
+</script></body></html>
