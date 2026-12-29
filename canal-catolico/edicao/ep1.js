@@ -35,11 +35,11 @@ const CUR=[[F[1]-.05,1130,1240,0],[E.clk,...LAP,90],[E.clk+.25,...LAP,0],[E.arr-
 const CLK=[E.clk,E.clk+.16,E.arr,E.sel,E.bate,E.fecha,E.clk2,E.clk2+.16,E.catfim,E.msg+1];
 let MARCA=null;const LIV='A inveja é um vício capital. Designa =a tristeza que se sente perante o bem alheio= e o desejo imoderado de se apropriar dele, mesmo indevidamente.'.split('=');
 $('pag').innerHTML=LIV[0]+LIV[1].split(' ').map((w,i)=>`<span class="mk" style="background-repeat:no-repeat">${w} </span>`).join('')+LIV[2].trim();
-{const r0=$('cat');const P=[...document.querySelectorAll('.mk')].map(e=>{const a=e.getBoundingClientRect();return[a.left,a.right,a.bottom-12]});MARCA=P}
+function mede(){const g=document.querySelectorAll('.mk'),c=$('cat'),d=c.style.display,f=c.style.transform;c.style.display='';c.style.transform='none';MARCA=[...g].map(e=>{const a=e.getBoundingClientRect();return[a.left,a.right,a.bottom-12]});c.style.display=d;c.style.transform=f;for(const k of CUR)if(k.m){k[1]=MARCA[0][0];k[2]=MARCA[0][2]}}
+for(const k of CUR)if(k[1]===0&&k[2]===0)k.m=1;mede();document.fonts.ready.then(mede);
 // o marca-texto anda com a leitura do Carlo (palavras 8 a 16 da fala 12)
 const GR=[...Array(MARCA.length).keys()].map(i=>[E.grifo+(W(12,8+i)??F[12])-W(12,8),(W(12,9+i)??F[12])]);
 function marcaPos(t){let i=0;while(i<GR.length-1&&t>=GR[i+1][0])i++;const u=cl((t-GR[i][0])/Math.max(.08,GR[i][1]-GR[i][0])),m=MARCA[i];return[mix(m[0],m[1],u),m[2]+Math.sin(t*14)*2]}
-{const m=MARCA[0];for(const c of CUR)if(c[1]===0&&c[2]===0){c[1]=m[0];c[2]=m[2]}}
 function pos(t){if(t>=E.grifo&&t<F[12]+.1)return marcaPos(Math.min(t,F[12]));if(t>=F[12]+.1&&t<E.catfim-.05){const a=marcaPos(F[12]),u=io((t-F[12]-.1)/(E.catfim-.15-F[12]));return[mix(a[0],908,u),mix(a[1],180,u)]}
  let k=0;while(k<CUR.length-2&&t>CUR[k+1][0])k++;const a=CUR[k],b=CUR[k+1],u=io((t-a[0])/(b[0]-a[0]));let x=mix(a[1],b[1],u),y=mix(a[2],b[2],u)-Math.sin(u*Math.PI)*b[3];
  if(t>E.treme&&t<E.foge){const w=(t-E.treme)/.75;x+=Math.sin(t*70)*(3+11*w);y+=Math.sin(t*83)*6*w}if(t>E.foge+.5&&t<E.fecha-.3){x+=Math.sin(t*50)*2.5;y+=Math.sin(t*6)*5}
