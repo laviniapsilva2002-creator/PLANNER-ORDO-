@@ -28,6 +28,8 @@ const nuvem=(s,c='#fff')=>`<g transform="scale(${s})">`+pa('M-170,60C-230,60 -24
 const asa=l=>G(0,0,0,1,`<g transform="scale(${l} 1)">`+pa('M0,30C40,-50 120,-96 220,-90C214,-64 204,-52 190,-42C206,-40 200,-20 172,-10C184,-2 172,16 144,20C150,34 128,46 98,42C70,62 24,62 0,30Z','#fff',OU,8)+pa('M190,-42C150,-44 120,-34 92,-14M172,-10C140,-10 112,-2 88,14M144,20C120,18 100,24 82,34','none','#9fc9f2',7)+'</g>');
 const rim=pa('M-6,20C-70,30 -86,80 -84,150','none',OU,40)+pa('M-6,20C-70,30 -86,80 -84,146','none','#ffb52e',23)+pa('M8,-128C88,-140 134,-62 122,24C112,110 58,156 4,140C-44,126 -48,82 -18,54C6,32 6,4 -18,-16C-60,-50 -58,-116 8,-128Z','#f0527c',OU,11)+pa('M20,-104C74,-108 104,-52 98,8','none','#ffb3c8',17)+pa('M94,42L90,58','none','#ffb3c8',17)+[-1,1].map(s=>ci(48+s*28,-6,10,OU)+ci(51+s*28,-10,3.5,'#fff')).join('')+pa('M34,22Q48,36 62,22','none',OU,8)+`<ellipse cx="4" cy="16" rx="11" ry="7" fill="#ff9ab8"/><ellipse cx="92" cy="16" rx="11" ry="7" fill="#ff9ab8"/>`;
 // Regra da Lavinia: pouca informacao. Titulo com respiro, uma ideia e no maximo dois recortes por capa.
+const selo=(c,f)=>G(540,286,-2,1,rasg(500,84,c,5,T(0,21,'SANTIDADE.COM TV',64,f)),'som');
+const mic=pa('M-34,-20L-20,250Q0,268 20,250L34,-20Z','#ff3f9e',OU,10)+pa('M-16,-6L-8,236','none','#ffb0d8',9)+rr(-46,-44,92,40,'#d8d4f0',14,OU,10)+ci(0,-112,82,'#b9b4d8',OU,11)+pa('M-66,-150L48,-46M-78,-110L10,-34M-40,-180L74,-78M66,-150L-48,-46M78,-110L-10,-34M40,-180L-74,-78','none','#7d76a8',6)+pa('M-50,-142A62,62 0 0 1 -6,-172','none','#fff',13)+rr(-9,64,18,34,CR,7,OU,5);
 const CAPA={
  igreja(){let r=rr(0,0,1080,1920,'#5a22c8')+raios(540,1150,22,1500,'#6429d6')+G(540,1700,-3,1,rasg(1300,900,'#ff3f9e',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
   [[190,985,-8,'#ffb0d8','#2346d8'],[890,985,8,'#a6e6c2','#ff8420'],[540,960,2,'#ffe28a','#35c8e8']].forEach(a=>r+=G(a[0],a[1],a[2],1.18,sit(a[3],a[4]),'som'));
@@ -39,5 +41,19 @@ const CAPA={
   r+=G(540,312,-2,.8,G(-215,30,8,.98,asa(-1))+G(215,30,-8,.98,asa(1))+rr(-245,-92,490,196,'#fff',40,OU,9)+rr(-222,-70,444,152,'#1c0d5c',24)+T(0,-14,'PERGUNTA',76,'#7ff0ff')+T(0,62,'PRO CÉU',82,YE));
   r+=G(540,510,-2,1,pal('QUEM FICA COM O',900,130,'#fff',{p:12}))+G(540,755,-2,1,pal('RIM?',840,330,'#ff3f9e',{p:20}));
   r+=gente('carlo','susto','c_surp_a',262,1330,1.36,-5)+gente('chiara','explica','h_dele_c',836,1350,1.36,4);
-  return r+G(545,1610,-8,1.3,rim,'ade')}};
+  return r+G(545,1610,-8,1.3,rim,'ade')},
+ // capas com o nome do quadro: servem ate cada um ganhar o titulo do video
+ idolos(){let r=rr(0,0,1080,1920,'#ffc21a')+raios(540,1150,22,1500,'#ffd34f')+G(540,1720,2,1,rasg(1300,900,'#e8283c',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
+  r+=selo('#e8283c','#fff')+G(540,500,-2,1,pal('ÍDOLOS',820,190,'#fff',{p:16}))+G(540,745,-2,1,pal('DO CÉU',820,190,'#ff3f9e',{p:18}));
+  r+=G(540,1060,0,1,est(0,0,150,'#ff3f9e',0),'ade')+G(540,912,-4,.8,`<ellipse rx="120" ry="28" fill="none" stroke="${OU}" stroke-width="30"/><ellipse rx="120" ry="28" fill="none" stroke="#fff2a8" stroke-width="15"/>`);
+  return r+gente('carlo','solto','c_anima_c',262,1375,1.42,-5)+gente('chiara','coracao','h_feliz_c',820,1380,1.42,5)},
+ mito(){let r=rr(0,0,1080,1920,'#18b878')+raios(540,1150,22,1500,'#25c788')+G(270,960,0,1,rasg(590,2100,'#e8283c',14,rr(-400,-1100,800,2200,'url(#mt)')),'som');
+  r+=selo(YE,OU)+G(540,480,-2,1,pal('MITO OU',820,190,'#fff',{p:16}))+G(540,700,-2,1,pal('VERDADE?',980,220,YE,{p:20}));
+  const bt=(c,d)=>ci(0,14,128,OU)+ci(0,0,128,c,OU,12)+pa('M-92,-44A104,104 0 0 1 -20,-100','none','#fff',14,'opacity=".7"')+pa(d,'none',OU,56)+pa(d,'none','#fff',34);
+  r+=G(262,975,-7,.92,bt('#ff5a6a','M-46,-46L46,46M46,-46L-46,46'),'ade')+G(818,975,7,.92,bt('#3fe09a','M-56,4L-14,46L58,-42'),'ade');
+  return r+gente('carlo','pensa','c_desv_c',272,1345,1.4,-4)+gente('chiara','cintura','h_prov_c',830,1350,1.4,4)},
+ papo(){let r=rr(0,0,1080,1920,'#ff6a1a')+raios(540,1150,22,1500,'#ff7c33')+G(540,1730,-2,1,rasg(1300,900,'#12205c',12,rr(-700,-500,1400,1000,'url(#mb)" opacity=".35')),'som');
+  r+=selo('#12205c','#7ff0ff')+G(540,490,-2,1,pal('PAPO',800,235,'#fff',{p:18}))+G(540,760,-2,1,pal('RETO',840,260,'#35e0f0',{p:20}));
+  r+=gente('carlo','solto','c_firm_a',250,1335,1.42,-3)+gente('chiara','cintura','h_firm_c',838,1342,1.42,3);
+  return r+G(540,1470,0,1.12,mic,'ade')}};
 document.fonts.ready.then(async()=>{await Promise.all(['Bowlby One','VT323','Caveat'].map(f=>document.fonts.load(`${f=='Caveat'?700:400} 50px '${f}'`)));$('s').innerHTML=DEF+CAPA[new URLSearchParams(location.search).get('c')]();window.pronto=1});
