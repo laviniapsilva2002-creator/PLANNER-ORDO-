@@ -1,0 +1,5 @@
+// CENA=x node edicao/confere.cjs pasta t1,t2,... -> quadros pequenos em paralelo (conferencia)
+const {chromium}=require('playwright'),path=require('path'),fs=require('fs');const[d,ts]=process.argv.slice(2);fs.mkdirSync(d,{recursive:true});
+(async()=>{const br=await chromium.launch();const novo=async()=>{const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>{console.log('ERRO',String(e));process.exitCode=1});await p.goto('file://'+path.resolve('edicao/'+process.env.CENA+'.html'));await p.evaluate(()=>Promise.all([document.fonts.ready,...[...document.images].map(i=>i.decode().catch(e=>console.log(i.src)))]));return p};
+let T=ts=='planos'?null:ts.split(',').map(Number);const p0=await novo();if(!T)T=await p0.evaluate(()=>PLANOS.flatMap(([a,b])=>b-a>4?[a+(b-a)*.35,a+(b-a)*.9]:[a+(b-a)*.75]));const pp=[p0,...await Promise.all([1,2,3].map(novo))];
+await Promise.all(pp.map(async(p,k)=>{for(let i=k;i<T.length;i+=4){await p.evaluate(t=>render(t),T[i]);await p.screenshot({path:`${d}/${String(i).padStart(3,'0')}_${T[i].toFixed(2)}.jpg`,type:'jpeg',quality:80})}}));console.log(T.length,'quadros');await br.close()})()
