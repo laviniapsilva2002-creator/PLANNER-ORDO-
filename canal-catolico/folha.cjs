@@ -1,0 +1,4 @@
+// node folha.cjs arquivo.svg saida.png [largura altura escala]
+const {chromium}=require('playwright'),fs=require('fs');const [,,i,s,W=1080,H=1920,E=1]=process.argv;const F=[['Montserrat','montserrat-latin-800',800],['Permanent Marker','permanent-marker-latin-400',400],['Shrikhand','shrikhand-latin-400',400],['VT323','vt323-latin-400',400],['Bowlby One','bowlby-one-latin-400',400],['Caveat','caveat-latin-700',400]];
+const css=F.map(([f,a,w])=>`@font-face{font-family:"${f}";font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(`fontes/${a}-normal.woff2`).toString('base64')})}`).join('');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:+W,height:+H},deviceScaleFactor:+E});await p.setContent(`<style>${css}body{margin:0}</style>`+fs.readFileSync(i,'utf8'),{timeout:120000});await p.evaluate(()=>document.fonts.ready);await p.screenshot({path:s,timeout:120000});await b.close()})()
