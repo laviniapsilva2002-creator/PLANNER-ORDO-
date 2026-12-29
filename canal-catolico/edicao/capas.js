@@ -36,6 +36,11 @@ const CAPA={
   r+=gente('carlo','aponta','c_firm_c',300,1330,1.46,-3)+gente('chiara','cintura','h_prov_c',780,1338,1.46,3);
   r+=G(540,300,-2,1,rasg(500,84,YE,5,T(0,21,'ARQUIVO CELESTIAL',64,OU)),'som');
   return r+G(540,470,-2,1,pal('JESUS FUNDOU',900,150,'#fff',{p:12}))+G(540,680,-2,1,pal('TODAS?',960,250,YE,{p:20}))},
+ antes(){let r=rr(0,0,1080,1920,'#5a22c8')+raios(540,1150,22,1500,'#6429d6')+G(540,1700,-3,1,rasg(1300,900,'#ff3f9e',12,rr(-700,-500,1400,1000,'url(#mt)')),'som');
+  r+=G(540,1035,-3,1.75,sit(YE,'#35c8e8'),'som');
+  r+=gente('carlo','aponta','c_firm_c',262,1345,1.44,-3)+gente('chiara','cintura','h_prov_c',822,1350,1.44,3);
+  r+=G(540,300,-2,1,rasg(500,84,YE,5,T(0,21,'ARQUIVO CELESTIAL',64,OU)),'som');
+  return r+G(540,455,-2,1,pal('E ANTES DE',820,140,'#fff',{p:12}))+G(540,675,-2,1,pal('1517?',900,290,YE,{p:20}))},
  ceu(){let r=rr(0,0,1080,1920,'url(#ceu)')+`<g opacity=".28">${raios(540,1150,22,1500,'#fff')}</g>`;
   r+=rr(-20,1180,1120,800,'#fff')+G(545,1130,0,1,nuvem(1.3))+G(120,1150,0,1,nuvem(1.25))+G(985,1160,0,1,nuvem(1.2))+rr(-20,1080,1120,860,'url(#mb2)');
   r+=G(540,312,-2,.8,G(-215,30,8,.98,asa(-1))+G(215,30,-8,.98,asa(1))+rr(-245,-92,490,196,'#fff',40,OU,9)+rr(-222,-70,444,152,'#1c0d5c',24)+T(0,-14,'PERGUNTA',76,'#7ff0ff')+T(0,62,'PRO CÉU',82,YE));
