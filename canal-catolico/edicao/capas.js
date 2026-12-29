@@ -5,7 +5,7 @@ const DEF=`<defs>
 <filter id="pap" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="4"/><feColorMatrix values="0 0 0 0 .25  0 0 0 0 .1  0 0 0 0 .3  .9 0 0 0 -.36"/></filter>
 <pattern id="mt" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="11" cy="11" r="5" fill="#2a1030" fill-opacity=".16"/></pattern>
 <pattern id="mb" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle cx="13" cy="13" r="6" fill="#fff" fill-opacity=".34"/></pattern>
-<linearGradient id="mb2" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".13" stop-color="#fff"/><stop offset=".55" stop-color="#ffc0e6"/><stop offset="1" stop-color="#ff7ac0"/></linearGradient><pattern id="qd" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#fffaf2"/><path d="M0,0H34M0,0V34" stroke="#35c8e8" stroke-width="3" opacity=".6"/></pattern>
+<linearGradient id="mb2" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".13" stop-color="#fff"/><stop offset=".55" stop-color="#ffc0e6"/><stop offset="1" stop-color="#ff7ac0"/></linearGradient><linearGradient id="aur" x2="0" y2="1"><stop offset="0" stop-color="#3a2a9a"/><stop offset=".45" stop-color="#a05ad0"/><stop offset=".75" stop-color="#ff9a8a"/><stop offset="1" stop-color="#ffd08a"/></linearGradient><pattern id="qd" width="34" height="34" patternUnits="userSpaceOnUse"><rect width="34" height="34" fill="#fffaf2"/><path d="M0,0H34M0,0V34" stroke="#35c8e8" stroke-width="3" opacity=".6"/></pattern>
 <pattern id="xa" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#ff3f9e"/><path d="M0,0h30v30h-30zM30,30h30v30h-30z" fill="#ffd02e"/></pattern>
 <linearGradient id="br" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="ceu" x2="0" y2="1"><stop offset="0" stop-color="#1f9df0"/><stop offset=".5" stop-color="#6fdcff"/><stop offset=".8" stop-color="#ffc0e6"/><stop offset="1" stop-color="#ff7ac0"/></linearGradient>
@@ -55,5 +55,13 @@ const CAPA={
  papo(){let r=rr(0,0,1080,1920,'#ff6a1a')+raios(540,1150,22,1500,'#ff7c33')+G(540,1730,-2,1,rasg(1300,900,'#12205c',12,rr(-700,-500,1400,1000,'url(#mb)" opacity=".35')),'som');
   r+=selo('#12205c','#7ff0ff')+G(540,490,-2,1,pal('PAPO',800,235,'#fff',{p:18}))+G(540,760,-2,1,pal('RETO',840,260,'#35e0f0',{p:20}));
   r+=gente('carlo','solto','c_firm_a',250,1335,1.42,-3)+gente('chiara','cintura','h_firm_c',838,1342,1.42,3);
-  return r+G(540,1470,0,1.12,mic,'ade')}};
+  return r+G(540,1470,0,1.12,mic,'ade')},
+ // quadro diario: amanhecer calmo, Biblia com sinal de conexao
+ palavra(){let r=rr(0,0,1080,1920,'url(#aur)')+`<g opacity=".16">${raios(540,1150,22,1500,'#fff')}</g>`;
+  r+=G(540,300,-2,1,rasg(620,84,'#fffaf2',5,T(0,21,'CONEXÃO COM A PALAVRA',62,'#3a1a7a')),'som');
+  r+=G(540,480,-2,1,pal('E SE DEUS',760,170,'#fff',{p:14}))+G(540,700,-2,1,pal('DEMORAR?',960,230,'#ffd86a',{p:18}));
+  const arc=[80,140,200].map(q=>`<path d="M${-q*.78},${-q*.62}A${q},${q} 0 0 1 ${q*.78},${-q*.62}" fill="none" stroke="${OU}" stroke-width="40" stroke-linecap="round"/><path d="M${-q*.78},${-q*.62}A${q},${q} 0 0 1 ${q*.78},${-q*.62}" fill="none" stroke="#7ff0ff" stroke-width="22" stroke-linecap="round"/>`).join('');
+  const bib=pa('M-190,20C-130,-14 -50,-10 0,24C50,-10 130,-14 190,20V150C130,118 50,122 0,154C-50,122 -130,118 -190,150Z','#7a2a3a',OU,12)+pa('M-172,4C-120,-26 -46,-22 0,10V132C-46,102 -120,98 -172,126Z','#fffaf2',OU,7)+pa('M172,4C120,-26 46,-22 0,10V132C46,102 120,98 172,126Z','#fffaf2',OU,7)+[0,1,2].map(i=>pa(`M-146,${28+i*28}C-110,${12+i*28} -60,${14+i*28} -26,${32+i*28}`,'none','#c9b8e8',7)).join('')+cruz(88,56,62,'#ffb52e');
+  r+=gente('carlo','solto','c_leve_c',262,1345,1.42,-4)+gente('chiara','coracao','h_terna_c',824,1350,1.42,4);
+  return r+G(540,1010,0,.8,arc,'som')+G(540,1025,0,.8,bib,'ade')}};
 document.fonts.ready.then(async()=>{await Promise.all(['Bowlby One','VT323','Caveat'].map(f=>document.fonts.load(`${f=='Caveat'?700:400} 50px '${f}'`)));$('s').innerHTML=DEF+CAPA[new URLSearchParams(location.search).get('c')]();window.pronto=1});

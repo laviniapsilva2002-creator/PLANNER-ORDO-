@@ -1,8 +1,8 @@
 # Episodio "A minha Igreja": corta as vozes, monta a conversa e gera os tempos -> build/ig-dados.js
 import json,numpy as np
-V='edicao/build/vozes2/'; SRV=48000
+V='edicao/build/vozes3/'; SRV=48000
 A={'c':np.load(V+'carlo.npy').astype(float),'h':np.load(V+'chiara.npy').astype(float)}; PAL={'c':json.load(open(V+'carlo.json')),'h':json.load(open(V+'chiara.json'))}
-COR={'c':[(0,10.02),(10.6,29.13),(29.68,54.2),(54.98,71.5),(71.82,92.95),(93.5,118.25),(118.66,147.88),(148.62,160.7),(161.4,167.54)],
+COR={'c':[(0.0, 9.34), (9.51, 25.73), (25.86, 46.17), (46.39, 61.78), (62.11, 83.03), (83.32, 107.16), (107.31, 133.84), (134.17, 145.52), (145.91, 151.66)],
  'h':[(0.34,12.5),(12.97,28.22),(28.6,36.27),(36.95,55.1),(55.62,75.46),(76.08,98.8),(99.62,110.02),(110.68,132.75),(133.46,148.45),(149.3,160.92)]}
 R=[('c',.5,'Jesus disse "a minha Igreja". No singular. Hoje existem milhares de igrejas com o nome dele na porta. Foi Ele quem fundou todas?'),
 ('h',.35,'A Igreja Católica dá uma resposta que incomoda muita gente: a única Igreja de Cristo permanece nela. Ou isso é uma arrogância enorme, ou precisa ter um motivo muito sério.'),
