@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),path=require('path');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(String(e)));await p.goto('file://'+path.resolve('edicao/ep1.html'));await p.evaluate(()=>document.fonts.ready);
+console.log(await p.evaluate(()=>{render(E.sel-.02);const a=document.querySelector('.so').getBoundingClientRect();return JSON.stringify([a.left,a.bottom,a.width])+' '+JSON.stringify(MARCA)}));await b.close()})()

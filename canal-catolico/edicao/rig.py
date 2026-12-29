@@ -18,7 +18,8 @@ EXPR.update({
  'c_tela':ex('canto',.85,.8,-9,6,(-3,0),(-3,0)), 'c_surp':ex('o',1.5,1.4,3,-7,(-21,-6),(-21,6),ir=.84), 'c_desv':ex('torta',.7,.5,-10,2,(4,6),(-10,8)),
  'c_indi':ex('brava',1.12,.75,9,0,(5,15),(5,-15)), 'c_doeu':ex('reta',.72,.9,-3,7,(-2,-15),(-2,15)), 'c_foto':ex('reta',1,.95,6,-8,(-7,-14),(-7,14)), 'c_ela':ex('reta',.98,.95,10,0,(-6,-13),(-6,13)),
  'c_leve':ex('sorriso',.9,.9,4,-6,(-5,-8),(-5,8)), 'c_cam':ex('reta',1,.95,-4,0,(-4,-8),(-4,8)),
- 'h_tedio':ex('reta',.62,.8,-10,2,(4,0),(-8,6)), 'h_rola':ex('torta',.8,.9,8,-10,(-6,0),(-6,0)), 'h_foto':ex('sorriso',1.15,1,-7,-8,(-10,-4),(-10,4)), 'h_feliz':ex('gargalhada',f=1,be=(-10,-5),bd=(-10,5)),
+ 'c_medo':ex('reta',1.22,1.12,5,-6,(-15,-17),(-15,17)), 'c_anima':ex('sorriso',1.08,1,9,-1,(-11,-4),(-11,4)), 'c_ler':ex('reta',.95,.9,5,-10,(-3,-6),(-3,6)),
+ 'h_verg':ex('reta',.7,.75,-2,9,(-3,-14),(-3,14)), 'h_tedio':ex('reta',.62,.8,-10,2,(4,0),(-8,6)), 'h_rola':ex('torta',.8,.9,8,-10,(-6,0),(-6,0)), 'h_foto':ex('sorriso',1.15,1,-7,-8,(-10,-4),(-10,4)), 'h_feliz':ex('gargalhada',f=1,be=(-10,-5),bd=(-10,5)),
  'h_desc':ex('torta',.62,.4,-10,1,(6,8),(-15,8)), 'h_prov':ex('canto',.66,.55,-10,0,(-15,-9),(3,-5)), 'h_ri':ex('gargalhada',f=1,be=(-9,-5),bd=(-9,5)), 'h_ops':ex('o',1.35,1.3,-9,3,(-18,-8),(-18,8),ir=.88),
  'h_terna':ex('reta',.92,.9,-10,1,(-6,-11),(-6,11)), 'h_cam':ex('reta',1,.95,4,0,(-4,-7),(-4,7))})
 itens=[]
@@ -33,7 +34,7 @@ def pecas(q,e_,p_,**k):
     return seg
 def caixa(c,x0,y0): return [f'<g transform="scale({ESC}) translate({-x0} {-y0})">']+c+['</g>']
 CB=(-440,60,880,640); CC=(-230,-200,460,480)
-POSE={'carlo':['solto','aponta','susto','cintura','abre','coracao','pensa','conversa'],'chiara':['cruza','explica','susto','abre','provoca','coracao','ri','cintura']}
+POSE={'carlo':['solto','aponta','susto','cintura','abre','coracao','pensa','conversa','explica','ri'],'chiara':['cruza','explica','susto','abre','provoca','coracao','ri','cintura','pensa','solto']}
 for q in POSE:
     for p_ in POSE[q]:
         seg=pecas(q,'neutro',p_)
