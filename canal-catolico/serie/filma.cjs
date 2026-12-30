@@ -1,0 +1,6 @@
+// node serie/filma.cjs pagina pasta [t1,t2,...]   (sem tempos: filma tudo a 30 quadros/s, 4 paginas em paralelo)
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');const[pg,out,T]=process.argv.slice(2);fs.mkdirSync(out,{recursive:true});
+(async()=>{const nova=async()=>{const b=await chromium.launch({args:['--allow-file-access-from-files']}),p=await b.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log(String(e)));await p.goto('file://'+path.resolve(pg));await p.evaluate(()=>pronto);return[b,p]};
+const q=async(p,t,f)=>fs.writeFileSync(f,Buffer.from((await p.evaluate(t=>{render(t);return document.getElementById('c').toDataURL('image/jpeg',.93)},t)).split(',')[1],'base64'));
+const l=T?T.split(',').map(t=>[+t,`${out}/t${(+t).toFixed(2).padStart(6,'0')}.jpg`]):null;const[b0,p0]=await nova();const D=await p0.evaluate(()=>D),F=l||Array.from({length:Math.round(D*30)},(_,i)=>[i/30,`${out}/${String(i).padStart(5,'0')}.jpg`]);const N=l?2:4,P=[[b0,p0],...await Promise.all(Array.from({length:N-1},nova))];let k=0;
+await Promise.all(P.map(async([b,p])=>{while(k<F.length){const[t,f]=F[k++];await q(p,t,f)}await b.close()}));console.log(F.length,'quadros')})()

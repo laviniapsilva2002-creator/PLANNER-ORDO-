@@ -11,13 +11,17 @@ def _dentro(x,y,P):
     for (x1,y1),(x2,y2) in zip(P,P[1:]+P[:1]):
         if (y1>y)!=(y2>y) and x<(x2-x1)*(y-y1)/(y2-y1)+x1: r=not r
     return r
-def jesus(corpo=True,inteiro=False):
+PARTE=None
+def jesus(corpo=True,inteiro=False,maos=True):
     SK,SD,SL=TOM['jesus'][:3]; D=['#160b09','#22120d']; H=['#6b412a','#8a5836','#553322']
     G(TF)
     lg('pfj',(0,'#b97f58',1),(.5,'#d6a077',1),(1,'#bd8560',1))
     # cabelo de tras
+    i_n=len(o)
     G(f'transform="rotate({EX["r"]} 4 172)"'); G('transform="translate(4 172) scale(.8 .8) translate(-4 -172)"')
     F('M-120,-60H128L150,250C100,276 60,240 40,230H-32C-52,240 -92,276 -142,250Z','#1a0d0a'); E(); E()
+    if PARTE in('corpo','cabeca'): del o[i_n:]
+    i_n=len(o)
     if corpo:
         if inteiro:
             a('<ellipse cx="2" cy="1532" rx="270" ry="26" fill="#2a1030" opacity=".38" filter="url(#s8)"/>')
@@ -50,15 +54,17 @@ def jesus(corpo=True,inteiro=False):
         vol(m,MAN,[('M150,210C250,300 280,480 270,690H130C190,520 190,360 150,210Z',MAN2,.6,'s16'),('M66,196C48,262 22,320 0,378C-44,486 -136,554 -212,584',MANC,.55,'s5',9)],5)
         dobras(['M110,214C96,330 50,440 -30,530C-80,584 -140,620 -200,644','M160,236C160,380 110,500 30,590C0,622 -40,646 -80,660','M184,290C194,420 164,540 112,650'],MAN2,MANC); F(m,'#000',.2,'filter="url(#tec)"')
         if inteiro: F('M-206,650H236V690H-190Z',MAN); soft('M150,640H236V700H140Z',MAN2,.5,'s8'); F('M-206,650H236V690H-190Z','#000',.2,'filter="url(#tec)"'); L('M-215,640L-190,700M238,600L241,720','#2a1424',5)
-        # braco livre: palma aberta, com a marca do cravo
-        G('transform="translate(-128 446) rotate(52) scale(1.14)"'); mao(0,0,0,'oferta','jesus',1); a('<ellipse cx="1" cy="-25" rx="6.5" ry="8" fill="#7c2f2c"/><ellipse cx="1" cy="-25" rx="11" ry="13" fill="#a14a40" opacity=".45" filter="url(#s3)"/>'); E()
-        tubo('M-222,506C-200,500 -178,482 -160,470',92,LIN,8,14,LIN2,LINC)
-        vol('M-186,402C-160,410 -118,452 -110,484C-122,508 -146,528 -170,534C-196,500 -204,440 -186,402Z',LIN,[('M-140,520C-150,480 -170,440 -190,420L-210,540Z',LIN2,.5,'s5'),('M-176,412C-150,424 -126,456 -120,484',LINC,.9,'s3',6)],4)
-        dobras(['M-262,470C-240,484 -214,486 -196,478'],LIN2,LINC)
+        if maos:
+         # braco livre: palma aberta, com a marca do cravo
+         G('transform="translate(-128 446) rotate(52) scale(1.14)"'); mao(0,0,0,'oferta','jesus',1); a('<ellipse cx="1" cy="-25" rx="6.5" ry="8" fill="#7c2f2c"/><ellipse cx="1" cy="-25" rx="11" ry="13" fill="#a14a40" opacity=".45" filter="url(#s3)"/>'); E()
+         tubo('M-222,506C-200,500 -178,482 -160,470',92,LIN,8,14,LIN2,LINC)
+         vol('M-186,402C-160,410 -118,452 -110,484C-122,508 -146,528 -170,534C-196,500 -204,440 -186,402Z',LIN,[('M-140,520C-150,480 -170,440 -190,420L-210,540Z',LIN2,.5,'s5'),('M-176,412C-150,424 -126,456 -120,484',LINC,.9,'s3',6)],4)
+         dobras(['M-262,470C-240,484 -214,486 -196,478'],LIN2,LINC)
     # pescoco
     G('transform="translate(4 200) scale(.92 1) translate(-4 -200)"')
     vol('M-58,92V194C-40,234 -8,250 6,256C22,250 52,234 66,194V92Z',SK,[('M-70,90H80V158C40,200 -30,196 -70,150Z',SD,.95,'s8'),('M40,166C44,200 26,226 10,246',SL,.5,'s5',9)],3.2,'#4a2026'); E()
-    G(f'transform="rotate({EX["r"]} 4 172)"'); G('transform="translate(4 172) scale(.8 .8) translate(-4 -172)"')
+    if PARTE in('nuca','cabeca'): del o[i_n:]
+    i_n=len(o); G(f'transform="rotate({EX["r"]} 4 172)"'); G('transform="translate(4 172) scale(.8 .8) translate(-4 -172)"')
     f='M-94,-92C-103,-14 -101,34 -93,74C-85,110 -56,144 -26,158C-8,166 20,166 36,159C64,145 92,112 100,74C108,34 110,-14 101,-92C66,-172 -60,-172 -94,-92Z'
     F(f,'url(#pfj)'); clip('jrc',f); G('clip-path="url(#jrc)"')
     soft('M134,-130H70C92,-30 90,40 58,94C40,126 20,150 0,170H134Z',SD,.6,'s16'); soft('M-110,-110H120V-74C60,-48 -50,-48 -110,-70Z',SD,.4,'s8'); soft('M-90,-60C-108,-10 -98,40 -76,70C-96,60 -114,20 -108,-60Z','#ffdca4',.75,'s8')
@@ -99,7 +105,9 @@ def jesus(corpo=True,inteiro=False):
         for _ in range(26):
             x=rnd.uniform(74,150); y=rnd.uniform(150,225); c=[(4+sg*(x-4),y),(4+sg*(x+6),y+30),(4+sg*(x-16),y+52),(4+sg*(x+rnd.uniform(-14,10)),y+rnd.uniform(62,96))]; L(cc(c),rnd.choice(['#22120d','#2c1811','#4a2a1b']),rnd.uniform(1.4,3.6),.9)
     soft('M4,-208C2,-180 2,-156 4,-134','#0c0504',.6,'s3',5)
-    E(); E(); E()
+    E(); E()
+    if PARTE in('nuca','corpo'): del o[i_n:]
+    E()
 def fig_jesus(expr,x,y,s,inteiro=False):
     global EX,PO,TF
     EX=EXPR[expr]; PO='solto'; TF=f'transform="translate({x} {y}) scale({s})"'; rnd.seed(7); _n[0]=0; jesus(True,inteiro)
