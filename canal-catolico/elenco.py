@@ -129,6 +129,7 @@ def _seg(q,l,p0,p1,w0,curva,fim=True):
 def _dobra(E_,l):
     x,y=E_; s=1 if l=='d' else -1
     for k in(0,1): soft(f'M{x-s*30},{y-18+k*22}C{x-s*8},{y-6+k*18} {x+s*8},{y-6+k*18} {x+s*26},{y-14+k*18}','#4a0c22',.42,'s3',6)
+HORA='10:08'
 def _ante(q,l,E_,W,tipo,giro,fl):
     w=86 if q=='carlo' else 76; t=ang(E_,W); r=math.radians(t); ux,uy=math.sin(r),-math.cos(r); P=(W[0]-ux*34,W[1]-uy*34)
     mao(round(W[0]-ux*6,1),round(W[1]-uy*6,1),t+giro,tipo,q,fl,1.0); _seg(q,l,E_,(round(P[0],1),round(P[1],1)),w,0); _dobra(E_,l)
@@ -138,7 +139,7 @@ def _ante(q,l,E_,W,tipo,giro,fl):
         vol('M-40,-30C-40,-44 40,-44 40,-30L39,-4C18,3 -18,3 -39,-4Z','#f4f1ea',[('M10,-50H60V20H14Z','#8a86a8',.5,'s5'),('M-22,-42V2','#4f8fc0',.9,'s1',7),('M0,-44V4','#4f8fc0',.9,'s1',7),('M22,-42V2','#4f8fc0',.9,'s1',7)],3.4)
         if l=='e': [C(round(-22+k*5.6,1),round(-44-6*math.sin(k/8*math.pi)-dd,1),4.4,('#ff3f9e','#ffd02e','#35c8e8','#2fb457','#fff','#7a35d0')[(k+dd)%6],2.2) for dd in(0,11) for k in range(9)]
     if q=='carlo' and l=='d':
-        vol('M-27,-62h54v15h-54z','#1d2140',[],3); tipo in('aberta','oferta') or (R(-17,-70,34,30,'#11152e',7,3),R(-13,-65,26,18,'#b8e08a',2,0),T(0,-51,'10:08',13,'#22301a','VT323'))
+        vol('M-27,-62h54v15h-54z','#1d2140',[],3); tipo in('aberta','oferta') or (R(-17,-70,34,30,'#11152e',7,3),R(-13,-65,26,18,'#b8e08a',2,0),T(0,-51,HORA,13,'#22301a','VT323'))
     E()
 OMB={'carlo':((-150,306),(154,306)),'chiara':((-124,286),(130,286))}
 def _aj(q,P): return P if q=='carlo' else (P[0]*.86,P[1]*.95)

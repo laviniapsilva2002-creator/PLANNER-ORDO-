@@ -1,5 +1,5 @@
 # Sala do Mapa da Central 99. python3 serie/central.py -> edicao/build/central.svg
-exec(open('elenco.py').read()); r_=random.Random(12)
+exec(open('elenco.py').read()); r_=random.Random(12); HORA='02:14'; POSES['mapa']={'e':POSES['solto']['e'],'d':((262,476),(318,338),'aponta',6,-1,0)}
 EXPR['m_c']=ex('reta',1.1,.95,9,-2,(-4,2),(-6,-2),r=4); EXPR['m_h']=ex('torta',.8,.6,-10,1,(3,8),(-13,8),r=-3)
 def tx(x,y,t,z,c,f='VT323',an='middle',w=400,e=''): a(f'<text x="{x}" y="{y}" text-anchor="{an}" font-family="{f}" font-weight="{w}" font-size="{z}" fill="{c}" {e}>{t}</text>')
 def ret(x,y,w,h,c,r=0,s='',lw=0,e=''): a(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"'+(f' stroke="{s}" stroke-width="{lw}"' if s else '')+f' {e}/>')
@@ -63,7 +63,7 @@ for x,y,w,h,f,g in((10,1040,170,160,barras,'gv'),(424,1010,232,190,rua,'gc')): t
 for d in('M120,1250C160,1330 260,1300 300,1420','M540,1250C520,1330 600,1340 580,1460','M960,1250C920,1330 860,1310 830,1420'): L(d,K,12); L(d,'#4a3f86',6)
 # os dois
 G('filter="url(#lh)"'); figura('chiara','m_h','cruza',806,1036,.93); E()
-G('filter="url(#lc)"'); figura('carlo','m_c','aponta',268,1016,.95); E()
+G('filter="url(#lc)"'); figura('carlo','m_c','mapa',256,1016,.95); E()
 # mesa da frente
 ret(-20,1560,1120,400,'url(#zms)',0,K,8); L('M0,1570H1080','#8a7ce0',6,.7)
 def teclado(x,y,w,ro):
