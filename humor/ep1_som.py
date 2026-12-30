@@ -26,6 +26,10 @@ for k,fr in enumerate((196,233,294)): x=u(1.6); poe(38.86,np.sign(np.sin(2*np.pi
 baque(38.86,.4); baque(41.22,.6); vuu(41.2,.3,.25); var(300,900,.3,.1,42.6); [baque(43.9+k*.42,.22) for k in range(2)]; baque(44.86,.5); mosca(45.0,1.2,.02); vuu(47.25,.4,.25); baque(47.65,.35); pop(48.3)
 plof(50.05,.25); mosca(50.1,2.2,.025); poe(50.95,f_(rd(1.3),[2500,8000],'bp')*env(1.3,.2,.2),.08); d=.75; var(75,62,d,.25,52.52); poe(53.3,f_(rd(.07),[900,5000],'bp')*np.exp(-u(.07)*60),.5); baque(53.3,.4); vuu(56.48,.15); [var(980,980,.08,.07,57.4+k*.14) for k in range(2)]; sino(58.0,(784,1047),.09); pop(59.15); pop(59.5,.2)
 d=1.15; var(170,210,d,.1,60.8); plof(61.95,.45); [var(600+k*140,600+k*140,.05,.07,62.05+k*.16) for k in range(6)]; sino(63.0,(1047,1568),.12)
+# versao 2: absurdos e viradas
+sino(.95,(523,659,784,1047),.1); d=.9; poe(2.95,f_(rd(d),700)*env(d,.05,.3),.5); var(200,1300,.8,.1,2.95); moto(9.5,.35,60,120,.2); var(900,1500,.5,.05,10.95); var(300,1300,.35,.16,13.5); baque(13.5,.4); [poe(14.44+k*.121,f_(rd(.1),[4000,11000],'bp')*np.exp(-u(.1)*35),.2) for k in range(3)]
+vuu(21.25,.35,.25); vuu(24.05,.2,.35); var(500,1700,.55,.06,25.56); var(260,90,.2,.35,38.42); vuu(39.0,1.4,.06); [var(300+k*120,900-k*60,.09,.12,41.3+k*.1) for k in range(6)]; vuu(44.62,.25,.3); plof(44.88,.5); poe(51.42,f_(rd(1.0),500)*np.exp(-u(1.0)*3.5),.9); baque(51.42,.9); vuu(52.4,.2,.3); vuu(56.3,.4,.3)
+moto(62.78,1.1,160,80,.25); [var(420,300,.16,.22,62.85+k*.19) for k in range(2)]; vuu(64.15,.3,.2); pop(64.75,.4)
 e=np.convolve(np.abs(v).mean(1),np.ones(3000)/3000,'same')[:N]; e=np.pad(e,(0,N-len(e))); y*=.62*(.55-.33*np.clip(e/.06,0,1))[:,None]   # efeitos abaixam sob a voz
 n=int(60.62*SR); voz=np.zeros((N,2)); voz[:n]=v[:n]*np.minimum(1,(n-np.arange(n))/(.08*SR))[:,None]; m=voz+y; p=np.abs(m).max(); m=np.tanh(m*2.6)*.93; m*=np.minimum(1,(N-np.arange(N))/(.1*SR))[:,None]
 w=wave.open('build/ep1.wav','wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR); w.writeframes((m*32767).astype('<i2').tobytes()); print('pico',p,'voz/efeito dB',20*np.log10(np.sqrt((voz[:n]**2).mean())/np.sqrt((y[:n]**2).mean())))
