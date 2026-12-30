@@ -8,6 +8,7 @@ def boca(*q,**k): pass
 def salva(n,f,x0,y0,w,h,e=1.8):
     i0=len(o); rnd.seed(7); a(f'<g transform="scale({e}) translate({-x0} {-y0})">'); f(); E(); b=o[i0:]; del o[i0:]; open(OUT+n+'.svg','w').write('\n'.join(base+b+['</svg>'])); itens.append([n,w*e,h*e])
 TOM['ela']=('#cf9068','#83443a','#f6c89c','#ff5a7a'); TOM['moca']=('#f0bd98','#a9605a','#ffe3c0','#58c8b0'); TOM['lad']=('#34323f','#12101c','#7c7890','#34323f')
+TOM['ren']=('#e2a878','#9a5a3c','#ffd8ac','#f6cfa4'); TOM['por']=('#8a5636','#4e2a1c','#b98058','#b08060'); TOM['jor']=('#c2c8da','#5c6480','#f4f8ff','#c2c8da')
 AM['ela']=dict(sk='#cf9068',sd='#83443a',sl='#f6c89c',g=('#b67854','#d2946c','#bd7f5a'),h='cachos',ch=['#4a2418','#5c2e1e'],cl=['#b06a3e','#d08a54'],r='#ffc23a',r2='#a8501e',rc='#fff0a8')
 AM['moca']=dict(sk='#f0bd98',sd='#a9605a',sl='#ffe3c0',g=('#dba07a','#f3c39b','#e3a883'),h='franja',ch=['#17131f','#211b2c'],cl=['#4a4468','#645c88'],r='#38b0a0',r2='#0e4a58',rc='#b0f8e0')
 def cacho(x,y,s,D,H):
@@ -55,6 +56,6 @@ B0=(-230,-250,470,530)
 salva('cab_ela',cab('ela'),*B0); salva('cab_moca',cab('moca'),*B0)
 def costas(): cab_cachos(AM['ela']['ch'],AM['ela']['cl'],1)
 salva('cab_costas',costas,*B0)
-for q in('ela','moca','lad'):
+for q in('ela','moca','lad','ren','por','jor'):
     for m in('aberta','aponta','punho','solta'): salva(f'mao_{q}_{m}',lambda:mao(0,0,0,m,q),-90,-140,180,170,1.6)
 json.dump(itens,open(OUT+'itens.json','w'))

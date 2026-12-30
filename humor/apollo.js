@@ -1,15 +1,8 @@
 // EPISODIO 1, versao 4: o AUDIO ORIGINAL corre inteiro, sem emendas; todos os tempos sao os dele. JAN = janelas de reacao [inicio, fim, duracao interna] encaixadas por cima da narracao
-const passa=v=>v<.62?io(v/.62)*1.09:1+.09*cos((v-.62)/.38*PI*1.5)*(1-(v-.62)/.38);
-const K=(t,k)=>{if(t<=k[0][0])return k[0][1];for(let i=1;i<k.length;i++)if(t<k[i][0]){const dt=k[i][0]-k[i-1][0],v=(t-k[i-1][0])/dt,u=dt>.13&&dt<.75?passa(v):io(v),a=k[i-1][1],b=k[i][1];return Array.isArray(a)?a.map((v,j)=>mix(v,b[j],u)):mix(a,b,u)}return k[k.length-1][1]},pulo=(t,a,d)=>sin(PI*cl((t-a)/d)),qual=(t,k)=>k.findLast(q=>t>=q[0])[1],ent=(t,a,b)=>t>=a&&t<b,seg=(t,a,b)=>cl((t-a)/(b-a)),G=1300;
 const JAN=[[0,1,0],[13.9,14.78,1],[19.36,19.66,.6],[25.1,26.2,1.5],[40.5,40.97,1],[43.9,44.35,.7],[45.5,46.95,1.5],[51.35,52.5,1.15]],zp=i=>{const[a,b,d]=JAN[i];return cl((T-a)/(b-a))*d};
-const pisca=(n=0)=>(T*.37+n*.31)%1<.035||(T*.37+n*.31+.07)%1<.02;
-function camera(t,C){let i=Math.max(0,C.findLastIndex(c=>t>=c[0]));const a=C[i],b=C[i+1];if(!b||b[4])return[a[1],a[2],a[3],a[5]||0];const u=io((t-a[0])/(b[0]-a[0]));return[1,2,3,5].map(j=>mix(a[j]||0,b[j]||0,u))}
 // pessoa com pes presos ao chao (coordenadas do mundo); devolve onde estao as maos
-const gente=o=>{const k=o.q?1.9:0;o={...o,x:o.x+5*sin(T*1.7+k),y:o.y+4*sin(T*3.1+k),esq:(o.esq||0)+.014*sin(T*1.9+k),pes:o.pes||[[o.x-45,G-12],[o.x+45,G-12]],cab:{...o.cab,r:(o.cab?.r||0)+.022*sin(T*2.3+k+.9)}};const s=o.s||.72,f=o.fl||1,p=o.pes||[[o.x-45,G-12],[o.x+45,G-12]],lo=q=>[(q[0]-o.x)/(s*f),(q[1]-o.y)/s,q[2]||0];const a=[lo(p[0]),lo(p[1])];pessoa({...o,s,pe:a[0],pd:a[1],me:o.me&&{m:'punho',...o.me},md:o.md&&{m:'punho',...o.md},e:{R:1.12,mo:0,...o.e}});const w=q=>q&&[o.x+q.p[0]*s*f,o.y+q.p[1]*s];return[w(o.me),w(o.md)]};
-const passo=(x,f,a,h)=>[[x+cos(f)*a,G-12-h*Math.max(0,-sin(f)),.35*Math.max(0,-sin(f))],[x-cos(f)*a,G-12-h*Math.max(0,sin(f)),.35*Math.max(0,sin(f))]];
 const guia=(a,b,folga=60)=>{const d=new Path2D;d.moveTo(...a);d.quadraticCurveTo((a[0]+b[0])/2,Math.max(a[1],b[1])+folga,...b);L(d,OU,13);L(d,'#e83a4a',7)};
 const gola=c=>{const f=c.fl||1,q=c.pose=='senta'?[100,-180]:[126,-150];return[c.x+f*c.s*q[0],c.y+c.s*q[1]]};
-const mosca1=(x,y,v)=>at(x,y,1,()=>{const w=v?sin(T*60):.2;el(-6,-9,9,5,'rgba(225,240,255,.95)',OU,2,-.5+.6*w);el(7,-9,9,5,'rgba(225,240,255,.95)',OU,2,.5-.6*w);el(0,0,8,6,'#1a1420')});
 const skate=(x,y,g)=>{L(`M${x-105},${y-34}L${x-80},${y-24}H${x+80}L${x+105},${y-34}`,OU,22);L(`M${x-105},${y-34}L${x-80},${y-24}H${x+80}L${x+105},${y-34}`,'#38b0a0',12);for(const k of[-60,60]){el(x+k,y-8,13,13,'#ffcf4a',OU,5);L(`M${x+k-7*cos(g)},${y-8-7*sin(g)}L${x+k+7*cos(g)},${y-8+7*sin(g)}`,OU,3)}};
 const EX=(...l)=>qual.bind(null,undefined),olhos=(t,k)=>{const o=K(t,k);return{px:o[0],py:o[1]}};
 // ================= 1. RUA
@@ -193,10 +186,7 @@ function cenaBanco(t){const c0=camera(t,[[54.82,520,860,1.2],[55.6,530,850,1.26]
  if(t>63.0){const u=io((t-63.0)/1.0),a=T*7;mosca1(mix(700,ex+4,u)+(1-u)*60*cos(a),mix(1000,ey-374,u)+(1-u)*50*sin(a*1.3),u<1)}
  if(ent(t,56.45,57.7))onibus(1900-(t-56.45)*3700)}
 // o onibus das 6h finalmente passa, e ninguem pega
-function onibus(x){at(x,1390,1,()=>{rr(-820,-960,1640,880,50,'#ffb03a',OU,12);rr(-820,-330,1640,90,0,'#e0344a',OU,8);for(let i=0;i<6;i++){const wx=-770+i*262;rr(wx,-850,226,330,20,'#9adcf4',OU,9);S(()=>{X.beginPath();X.rect(wx+5,-846,216,322);X.clip();if(i==0)pombo(wx+110,-500,1.7,{fl:-1,capa:1});else if(i%2)pombo(wx+110,-500,1.6,{fl:i%3?-1:1});F(`M${wx+20},-520l110,-330h50l-110,330Z`,'rgba(255,255,255,.35)')})}rr(-560,-945,620,80,12,'#1a1424',OU,6);tx('6h • ATRASADO',-250,-888,50,'#ffd23a');for(const k of[-520,520]){el(k,-70,120,120,'#24202e',OU,10);el(k,-70,56,56,'#c8c4d4',OU,8)}})}
 // ================= filme
 const CENAS=[[0,cenaRua],[8.42,cenaCampo],[26.2,cenaBlocos],[34.0,cenaParada],[49.58,cenaCasa],[52.54,cenaMorde],[54.82,cenaBanco]];
-function legT(t){const l=LEG.find(l=>t>=l[0]-.03&&t<l[1]-.03);if(!l)return;const s=l[2].replace('*',''),z=104,forte=l[2][0]=='*';X.font=`800 ${z}px Montserrat`;let li=[s];if(X.measureText(s).width>900){const p=s.split(' ');let m=1e9;for(let i=1;i<p.length;i++){const a=p.slice(0,i).join(' '),b=p.slice(i).join(' '),k=Math.max(X.measureText(a).width,X.measureText(b).width);if(k<m){m=k;li=[a,b]}}}const larg=Math.max(...li.map(q=>X.measureText(q).width)),k=Math.min(1,960/larg),u=cl((t-l[0]+.05)/.12);at(540,1470,k*(.86+.14*pula(u)),()=>li.forEach((q,i)=>mt(q,0,(i-(li.length-1)/2)*z*1.08+z*.35,z,forte||/[A-ZÇÔÉ]{4}/.test(q)?'#ffe24a':'#fff',{s:'#160a24',sw:30})))}
 function capa(){T=23.52;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;S(()=>{cam(560,905,1.04);X.translate(0,130);palco(23.52)});tx('O ASSALTO',540,300,136,'#fff',{s:'#160a24',sw:34});tx('DO APOLLO',540,440,136,'#ffd23a',{s:'#160a24',sw:34})}
 function render(f){if(f<0)return capa();T=f;const t=f;X.setTransform(1,0,0,1,0,0);X.globalAlpha=1;const c=CENAS.findLast(c=>t>=c[0]);S(()=>c[1](t));if(ent(t,15.2,19.7))itens(t);legT(t);const e=t-64.55;if(e>0){X.fillStyle=`rgba(16,8,24,${cl(e/.3)})`;X.fillRect(0,0,W,H)}}
-const pronto=(async()=>{await Promise.all([...Object.entries(IMG).map(([n,s])=>new Promise(r=>{const i=new Image;i.onload=r;i.src=s;I[n]=i})),...['400 20px "Bowlby One"','800 20px Montserrat','400 20px "Permanent Marker"'].map(f=>document.fonts.load(f))]);await document.fonts.ready})();
